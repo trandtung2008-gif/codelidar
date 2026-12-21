@@ -1,0 +1,33 @@
+@startuml
+start
+:Chọn bản sao điểm và đặt tệp mốc;
+if (Ít nhất hai tệp?) then (có)
+else (không)
+  :Báo thiếu dữ liệu để so bề mặt;
+  stop
+endif
+if (Có yêu cầu gán ALG?) then (có)
+  :Đọc ALG, kiểm ma trận và pose E57;
+  if (Đủ điều kiện?) then (có)
+    :Dùng tọa độ đã quy chiếu ALG trước ICP;
+  else (không)
+    :Báo lỗi hoặc chọn giữ tọa độ tệp;
+    stop
+  endif
+else (không)
+  :Giữ tọa độ tệp;
+endif
+:Chuẩn bị điểm lõi và pháp tuyến từ mốc;
+if (Bật ICP và giảm sai số đủ theo mã?) then (có)
+  :Dùng bản sau ICP;
+else (không)
+  :Giữ bản trước ICP;
+endif
+:Tính độ lệch và mặt nạ hợp lệ;
+if (Có vùng quan sát chung?) then (có)
+  :Ghi số hợp lệ, độ phủ và thống kê;
+else (không)
+  :Không kết luận vùng ổn định;
+endif
+stop
+@enduml

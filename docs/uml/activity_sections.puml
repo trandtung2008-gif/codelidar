@@ -1,0 +1,17 @@
+@startuml
+start
+:Nạp một E57 và trích trục;
+:Phân vùng thành, chọn chuẩn và vị trí trạm;
+if (Có chuẩn thiết kế độc lập?) then (có)
+  :Ghi nguồn và phiên bản chuẩn;
+else (không)
+  :Ghi chuẩn khớp từ dữ liệu;
+endif
+:Chọn lát với bề dày đã ghi;
+if (Đủ quan sát thành?) then (có)
+  :Đo độ lệch và xuất hình/bảng theo trạm;
+else (không)
+  :Đánh dấu thiếu, không ghi thành 0;
+endif
+stop
+@enduml

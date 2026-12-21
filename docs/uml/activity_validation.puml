@@ -1,0 +1,21 @@
+@startuml
+start
+:Khóa commit, phiên bản thân mã và hash nguồn;
+if (Có dữ liệu, oracle và runtime?) then (có)
+  :Chạy payload gốc và bản tách cùng thiết lập;
+  if (Kết quả hai bản tương đương?) then (có)
+    :Ghi PASS cho đối chiếu cấu trúc;
+  else (không)
+    :Ghi khác biệt và cô lập nguyên nhân;
+  endif
+  :Đối sánh đầu ra thực với FR/NFR và oracle;
+  if (Đạt tiêu chí?) then (có)
+    :Lưu minh chứng, ghi phạm vi PASS;
+  else (không)
+    :Ghi FAIL/PARTIAL và phần chưa kiểm;
+  endif
+else (không)
+  :Ghi BLOCKED/NOT RUN và phần thiếu;
+endif
+stop
+@enduml

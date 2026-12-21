@@ -1,0 +1,14 @@
+# Local environments and tool caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Local scan selections; share the inert startup-pair example only.
+cau_hinh_be_mat.txt
+cau_hinh_cap_khoi_dong.json

@@ -1,0 +1,22 @@
+@startuml
+start
+:Chọn tệp, khoảng Z, bước cắt, tâm và dải thành;
+if (Tham số hợp lệ?) then (có)
+  :Ở mỗi lát, xét 72 cung và điểm trên/dưới;
+  :Giữ NaN tại cung thiếu hỗ trợ;
+  :Xác định ô góc-cao độ chung giữa mọi tệp;
+  if (Có ô chung?) then (có)
+    :Tích phân trên miền quan sát chung;
+    if (Có đoạn liên tục đủ vòng?) then (có)
+      :Ghi thêm thể tích trên đoạn đủ vòng;
+    else (không)
+      :Không báo thể tích đoạn kín;
+    endif
+  else (không)
+    :Báo không đủ quan sát chung;
+  endif
+else (không)
+  :Báo tham số không hợp lệ;
+endif
+stop
+@enduml

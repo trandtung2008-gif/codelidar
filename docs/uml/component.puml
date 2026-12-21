@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor "Người phân tích" as U
+component "Giao diện Tk" as UI
+component "Nạp E57/LAS/CSV\nĐọc ALG và kiểm pose" as IO
+component "So sánh bề mặt\nVoxel / ICP / pháp tuyến" as Surf
+component "Phân tích tiết diện\ntrục / chuẩn / trạm" as Sec
+component "Ước tính thể tích\nphần quan sát chung" as Vol
+component "Thống kê và xuất" as Rep
+database "Bản sao dữ liệu cục bộ" as Data
+U --> UI
+UI --> IO
+UI --> Surf
+UI --> Sec
+UI --> Vol
+UI --> Rep
+IO --> Data : đọc
+Rep ..> Surf : kết quả
+Rep ..> Sec
+Rep ..> Vol
+@enduml

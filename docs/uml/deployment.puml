@@ -1,0 +1,15 @@
+@startuml
+node "Máy Windows x64" {
+  artifact "Python + Tk; gói hamlo" as App
+  artifact "NumPy / SciPy / Matplotlib\nlaspy / openpyxl / pye57" as Lib
+  folder "Bản sao E57/LAS/CSV, ALG tùy chọn" as In
+  folder "Thư mục làm việc: PNG/XLSX, minh chứng" as Out
+  App --> Lib
+  App --> In : chỉ đọc khi thử
+  App --> Out : xuất
+}
+node "Kho nguồn bên ngoài ứng dụng" {
+  folder "CLR, E57 gốc, chỉ mục provenance" as Archive
+}
+Archive ..> In : chép mẫu đã xác minh
+@enduml
