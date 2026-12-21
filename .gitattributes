@@ -1,0 +1,2 @@
+# Keep source bytes repeatable for verification hashes.
+src/** text eol=lf

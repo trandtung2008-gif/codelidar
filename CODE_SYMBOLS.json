@@ -156,22 +156,28 @@
     "line": 207
   },
   {
-    "symbol": "cycle_comparison",
+    "symbol": "comparison_distances",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
     "line": 221
   },
   {
+    "symbol": "cycle_comparison",
+    "kind": "function",
+    "path": "src/hamlo/analysis/surface.py",
+    "line": 232
+  },
+  {
     "symbol": "analyse_surface",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 278
+    "line": 289
   },
   {
     "symbol": "surface_icp_note",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 380
+    "line": 391
   },
   {
     "symbol": "polar_theta_r",
@@ -609,159 +615,159 @@
     "symbol": "SurfaceMonitorApp",
     "kind": "class",
     "path": "src/hamlo/ui/surface_app.py",
-    "line": 46,
+    "line": 47,
     "methods": [
       {
         "symbol": "__init__",
-        "line": 54
+        "line": 55
       },
       {
         "symbol": "setup_ui",
-        "line": 83
+        "line": 84
       },
       {
         "symbol": "load_startup_pair",
-        "line": 278
+        "line": 279
       },
       {
         "symbol": "auto_load_folder",
-        "line": 318
+        "line": 319
       },
       {
         "symbol": "_update_scope_note",
-        "line": 343
+        "line": 344
       },
       {
         "symbol": "_ask_file_count",
-        "line": 356
+        "line": 357
       },
       {
         "symbol": "load_paths",
-        "line": 372
+        "line": 373
       },
       {
         "symbol": "selected_alg_file",
-        "line": 388
+        "line": 389
       },
       {
         "symbol": "update_alg_controls",
-        "line": 396
+        "line": 397
       },
       {
         "symbol": "set_topcon_alg",
-        "line": 410
+        "line": 411
       },
       {
         "symbol": "_clear_surface_result",
-        "line": 433
+        "line": 434
       },
       {
         "symbol": "set_reference_file",
-        "line": 439
+        "line": 440
       },
       {
         "symbol": "choose_topcon_alg",
-        "line": 462
+        "line": 463
       },
       {
         "symbol": "show_topcon_alg",
-        "line": 477
+        "line": 478
       },
       {
         "symbol": "clear_topcon_alg",
-        "line": 488
+        "line": 489
       },
       {
         "symbol": "add_files_dialog",
-        "line": 493
+        "line": 494
       },
       {
         "symbol": "remove_selected",
-        "line": 509
+        "line": 510
       },
       {
         "symbol": "refresh_listbox",
-        "line": 542
+        "line": 543
       },
       {
         "symbol": "_rebuild_day_menu",
-        "line": 555
+        "line": 556
       },
       {
         "symbol": "_sync_pair_combos",
-        "line": 596
+        "line": 597
       },
       {
         "symbol": "_selected_surface_pair",
-        "line": 605
+        "line": 606
       },
       {
         "symbol": "_show_pair",
-        "line": 621
+        "line": 622
       },
       {
         "symbol": "open_surface_overlay",
-        "line": 634
+        "line": 635
       },
       {
         "symbol": "open_shaft_volume",
-        "line": 658
+        "line": 659
       },
       {
         "symbol": "_refresh_shaft_volume",
-        "line": 662
+        "line": 663
       },
       {
         "symbol": "set_day",
-        "line": 672
+        "line": 673
       },
       {
         "symbol": "_fill_cycle_tables",
-        "line": 683
+        "line": 684
       },
       {
         "symbol": "_on_cycle_row_select",
-        "line": 717
+        "line": 718
       },
       {
         "symbol": "on_filter_obs_change",
-        "line": 733
+        "line": 734
       },
       {
         "symbol": "on_threshold_change",
-        "line": 736
+        "line": 737
       },
       {
         "symbol": "_cloud_before_icp",
-        "line": 747
+        "line": 748
       },
       {
         "symbol": "run_analysis",
-        "line": 755
+        "line": 756
       },
       {
         "symbol": "update_report",
-        "line": 787
+        "line": 788
       },
       {
         "symbol": "_draw_change_bars",
-        "line": 872
+        "line": 873
       },
       {
         "symbol": "draw_plots",
-        "line": 891
+        "line": 892
       },
       {
         "symbol": "view_3d",
-        "line": 1152
+        "line": 1156
       },
       {
         "symbol": "export_excel",
-        "line": 1203
+        "line": 1207
       },
       {
         "symbol": "open_surface_decomposition_dialog",
-        "line": 1430
+        "line": 1442
       }
     ]
   },

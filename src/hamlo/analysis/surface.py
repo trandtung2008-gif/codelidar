@@ -218,6 +218,17 @@ def recalc_threshold(result, threshold_mm, filter_obstacles=False):
     return result
 
 
+def comparison_distances(result):
+    """Use the exact summary mask in the reference station frame; keep raw distances."""
+    dists = np.asarray(result["dists"], dtype=float)
+    if not result.get("filter_obstacles", False):
+        return dists
+    _, eligible = surface_core_filter(
+        result["cores"], True, result.get("reference_alg")
+    )
+    return np.where(eligible[:, None], dists, np.nan)
+
+
 def cycle_comparison(result, files=None):
     """Bảng từng lượt quét (có cả lượt quét 1) + ma trận so sánh CẶP mọi lượt quét.
 
@@ -238,7 +249,7 @@ def cycle_comparison(result, files=None):
     không phải chạy lại láng giềng nên tức thời, và nhất quán tuyệt đối với
     bản đồ 2D/3D đang hiển thị.
     """
-    dists = np.asarray(result["dists"], dtype=float)
+    dists = comparison_distances(result)
     n = dists.shape[1]
     names = ["File %d" % (k + 1) for k in range(n)]
     med = np.zeros((n, n))

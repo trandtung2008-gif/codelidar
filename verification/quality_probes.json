@@ -1,0 +1,32 @@
+{
+  "scope": "Synthetic characterization, not acceptance. source plotted/exported on local temporary files.",
+  "input_no_overlap": {
+    "raw_n_valid": 0,
+    "raw_is_all_nan": true,
+    "gui_status": "CHƯA CÓ ĐIỂM LÕI SO SÁNH HỢP LỆ",
+    "gui_reports_no_valid_points": true,
+    "icp_matching_pair_fraction": 0.0,
+    "xlsx_column_values_row_3": {
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "13": 0,
+      "14": null
+    },
+    "xlsx_missing_intended_blanks_cols_6_7_8_9_13": false
+  },
+  "input_filtered_24_of_30": {
+    "filtered_valid_n": 6,
+    "summary_median_mm": 0.0,
+    "pair_median_mm": 100.0,
+    "figures_and_pair_same_measure_without_disclosure": false
+  },
+  "dense_narrow_slice": {
+    "points": 200,
+    "angular_span_deg": 5.729577951308233,
+    "program_pass": true,
+    "note": "count does not establish angular support"
+  }
+}

@@ -21,6 +21,7 @@ import time
 import tkinter as tk
 from hamlo.analysis.surface import (
     analyse_surface,
+    comparison_distances,
     cycle_comparison,
     recalc_threshold,
     surface_icp_note,
@@ -902,6 +903,7 @@ class SurfaceMonitorApp:
             return
 
         cores = res["cores"]
+        dists = comparison_distances(res)
         thr = res["threshold_mm"]
         n_cycle = res["n_cycle"]
 
@@ -921,7 +923,7 @@ class SurfaceMonitorApp:
                 cols_idx = [0] + list(range(n_cycle - 4, n_cycle))
             ncols = len(cols_idx)
 
-            vals_all = res["dists"][:, 1:]
+            vals_all = dists[:, 1:]
             ok_all = np.isfinite(vals_all)
             vmax = float(np.percentile(np.abs(vals_all[ok_all]), 98)) if ok_all.any() else 50.0
             vmax = max(10.0, float(np.ceil(vmax / 10.0) * 10.0))
@@ -961,7 +963,7 @@ class SurfaceMonitorApp:
                                   linewidths=0, zorder=0)
                     ax_xz.scatter(cores[:, 0], cores[:, 2], c="#e2e8f0", s=1.0,
                                   linewidths=0, zorder=0)
-                    v = res["dists"][:, k]
+                    v = dists[:, k]
                     ok = np.isfinite(v)
                     cvals = np.clip(v, -vmax, vmax)
                     dinfo = res["days"][k]
@@ -969,8 +971,9 @@ class SurfaceMonitorApp:
                         cores[ok, 0], cores[ok, 1], c=cvals[ok], s=1.4,
                         cmap="RdBu_r", vmin=-vmax, vmax=vmax, linewidths=0,
                     )
+                    tv = "TV %.0f mm" % dinfo["median_abs_mm"] if ok.any() else "không đủ giao phủ"
                     ax_xy.set_title(
-                        "File %d so với File 1\nMặt bằng (TV %.0f mm)" % (k + 1, dinfo["median_abs_mm"]),
+                        "File %d so với File 1\nMặt bằng (%s)" % (k + 1, tv),
                         fontsize=8.5, fontweight="bold",
                     )
 
@@ -978,8 +981,9 @@ class SurfaceMonitorApp:
                         cores[ok, 0], cores[ok, 2], c=cvals[ok], s=1.4,
                         cmap="RdBu_r", vmin=-vmax, vmax=vmax, linewidths=0,
                     )
+                    changed = "vượt ngưỡng %.1f%%" % dinfo["changed_pct"] if ok.any() else "không đủ giao phủ"
                     ax_xz.set_title(
-                        "File %d so với File 1\nMặt đứng (vượt ngưỡng %.1f%%)" % (k + 1, dinfo["changed_pct"]),
+                        "File %d so với File 1\nMặt đứng (%s)" % (k + 1, changed),
                         fontsize=8.5, fontweight="bold",
                     )
 
@@ -1010,7 +1014,7 @@ class SurfaceMonitorApp:
             pal = ["#ff9800", "#1976d2", "#7b1fa2", "#00897b", "#c2185b"]
             has_hist = False
             for k in range(1, n_cycle):
-                v = res["dists"][:, k]
+                v = dists[:, k]
                 ok = np.isfinite(v)
                 a = np.abs(v[ok])
                 if a.size:
@@ -1081,21 +1085,22 @@ class SurfaceMonitorApp:
                        and 0 <= getattr(self, "pair_from", 0) < idx)
             if is_pair:
                 a = self.pair_from
-                v = res["dists"][:, idx] - res["dists"][:, a]
+                v = dists[:, idx] - dists[:, a]
                 pair_txt = "File %d so với File %d (cặp tuỳ chọn)" % (idx + 1, a + 1)
             elif adjacent:
-                v = res["dists"][:, idx] - res["dists"][:, idx - 1]
+                v = dists[:, idx] - dists[:, idx - 1]
                 pair_txt = "File %d so với File %d (liền kề)" % (idx + 1, idx)
             else:
-                v = res["dists"][:, idx]
+                v = dists[:, idx]
                 pair_txt = "File %d so với File 1" % (idx + 1)
             ok = np.isfinite(v)
             vmax = float(np.percentile(np.abs(v[ok]), 98)) if ok.any() else 50.0
             vmax = max(10.0, float(np.ceil(vmax / 10.0) * 10.0))
             cvals = np.clip(v, -vmax, vmax)
             a = np.abs(v[ok])
-            med_txt = float(np.median(a)) if a.size else 0.0
-            chg_txt = float(np.mean(a > thr) * 100.0) if a.size else 0.0
+            summary = ("TV %.1f mm | vượt ngưỡng %.1f%%"
+                       % (float(np.median(a)), float(np.mean(a > thr) * 100.0))
+                       if a.size else "Không đủ giao phủ để so sánh")
 
             # Nền xám = toàn bộ bề mặt mốc gốc, để chỗ lệch ~0 (màu trắng) vẫn
             # thấy hình học -> trả lời được "khác nhau Ở ĐÂU", không chỉ "bao nhiêu".
@@ -1107,8 +1112,7 @@ class SurfaceMonitorApp:
             sc = ax_xy.scatter(cores[ok, 0], cores[ok, 1], c=cvals[ok], s=2.0,
                                cmap="RdBu_r", vmin=-vmax, vmax=vmax, linewidths=0,
                                zorder=2)
-            ax_xy.set_title("Mặt bằng — %s\nTV %.1f mm | vượt ngưỡng %.1f%%"
-                            % (pair_txt, med_txt, chg_txt),
+            ax_xy.set_title("Mặt bằng — %s\n%s" % (pair_txt, summary),
                             fontsize=8.5, fontweight="bold")
 
             ax_xz.scatter(cores[ok, 0], cores[ok, 2], c=cvals[ok], s=2.0,
@@ -1158,7 +1162,7 @@ class SurfaceMonitorApp:
         cores, normals = res["cores"], res["normals"]
         tree = cKDTree(cores)
 
-        vals = res["dists"][:, 1:]
+        vals = comparison_distances(res)[:, 1:]
         okv = np.isfinite(vals)
         vmax = float(np.percentile(np.abs(vals[okv]), 95)) if okv.any() else 50.0
         vmax = max(10.0, float(np.ceil(vmax / 10.0) * 10.0))
@@ -1239,14 +1243,17 @@ class SurfaceMonitorApp:
                 row = [1, "File 1", os.path.basename(self.file_paths[0]), d["n_points"],
                        100.0, 100.0, 0.0, 0.0, 0.0, 0.0, 0, "mốc tham chiếu"]
             else:
+                has_measurement = d["valid_n"] > 0
                 row = [k + 1, "File %d" % (k + 1), os.path.basename(self.file_paths[k]),
-                       d["n_points"], d.get("valid_pct", 0.0), d.get("match_pct", 0.0),
-                       d.get("median_abs_mm", 0.0), d.get("p90_abs_mm", 0.0),
-                       d.get("max_abs_mm", 0.0),
-                       d.get("changed_n", 0) * SURF_CORE_SPACING ** 2,
+                       d["n_points"], d.get("valid_pct", 0.0),
+                       d["match_pct"] if has_measurement else None,
+                       d["median_abs_mm"] if has_measurement else None,
+                       d["p90_abs_mm"] if has_measurement else None,
+                       d["max_abs_mm"] if has_measurement else None,
+                       d["changed_n"] * SURF_CORE_SPACING ** 2 if has_measurement else None,
                        len(res["zones"]), surface_icp_note(d["icp"])]
             vp = comp["rows"][k]["vs_prev"]
-            row.append(0.0 if not np.isfinite(vp) else round(float(vp), 2))
+            row.append(round(float(vp), 2) if np.isfinite(vp) else None)
             row.append(0.0 if k == 0 else d["changed_pct"] if d["valid_n"] else None)
             for j, val in enumerate(row, 1):
                 c = ws.cell(row=k + 2, column=j, value=val)
@@ -1269,6 +1276,10 @@ class SurfaceMonitorApp:
                 value="Phạm vi dữ liệu: " + (getattr(self, "scope_note", "") or "không xác định")
                 ).font = Font(italic=True, color="7F7F7F")
         ws.cell(row=res["n_cycle"] + 5, column=1, value=SURF_ORDER_NOTE
+                ).font = Font(italic=True, color="7F7F7F")
+
+        ws.cell(row=res["n_cycle"] + 6, column=1,
+                value="Ô trống ở chỉ số đo: không có điểm lõi hợp lệ để tính hoặc chưa có file liền trước."
                 ).font = Font(italic=True, color="7F7F7F")
 
         # --- Sheet 2: vùng thay đổi ---
@@ -1361,6 +1372,7 @@ class SurfaceMonitorApp:
         # --- Sheet 3: lưới mặt bằng cho mọi lượt quét File 2..N (max |lệch| mỗi ô 0.25 m) ---
         ws3 = wb.create_sheet("Luoi_Mat_Bang")
         cores = res["cores"]
+        dists = comparison_distances(res)
         step = 0.25
         x0, y0 = cores[:, 0].min(), cores[:, 1].min()
         nx = int(np.ceil((cores[:, 0].max() - x0) / step)) + 1
@@ -1368,7 +1380,7 @@ class SurfaceMonitorApp:
 
         row_cur = 1
         for k in range(1, res["n_cycle"]):
-            v = np.abs(res["dists"][:, k])
+            v = np.abs(dists[:, k])
             ok = np.isfinite(v)
             grid = np.full((ny, nx), -np.inf)
             if ok.any():
