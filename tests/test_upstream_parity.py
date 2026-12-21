@@ -1,24 +1,20 @@
 """Parity with the pinned submitted source; known quality gaps are reported separately."""
 from __future__ import annotations
 
-import os
 import subprocess
-import sys
 import types
 from pathlib import Path
 from zipfile import ZipFile
 
-os.environ.setdefault("MPLBACKEND", "Agg")
-ROOT = Path(__file__).resolve().parents[1]
-PIN = "800896cae5aa3bf899396167a0ff21a5599f688b"
-sys.path.insert(0, str(ROOT / "src"))
-
 import numpy as np
 import pytest
+
 from hamlo import compat as new
 from hamlo.analysis import sections, shaft_volume, surface
 from hamlo.io import topcon
 
+ROOT = Path(__file__).resolve().parents[1]
+PIN = "800896cae5aa3bf899396167a0ff21a5599f688b"
 
 def original():
     payload = subprocess.check_output(["git", "-C", str(ROOT), "show", f"{PIN}:codelidar"])
@@ -160,7 +156,9 @@ def test_circle_fit_and_polygon_distance_raw_parity(raw):
 
 def test_select_new_reference_and_clear_stale_view(tmp_path, monkeypatch):
     import tkinter as tk
+
     import matplotlib.pyplot as plt
+
     from hamlo.ui import surface_app
 
     # Empty temporary working folder: no old UI config and no real input touched.
@@ -248,6 +246,7 @@ def test_no_overlap_xlsx_preserves_missing(tmp_path, monkeypatch):
     from types import SimpleNamespace
 
     import openpyxl
+
     from hamlo.ui import surface_app
 
     monkeypatch.setattr(surface_app, "DATA_DIR", str(tmp_path))

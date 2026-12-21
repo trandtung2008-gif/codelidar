@@ -1,8 +1,7 @@
 """Robust fitting and numeric scale helpers."""
 
-from scipy.optimize import least_squares
 import numpy as np
-
+from scipy.optimize import least_squares
 
 
 def _mad_sigma(x):

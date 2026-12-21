@@ -1,16 +1,14 @@
 """Shaft volume tab, plots and workbook export."""
 
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-from hamlo.io.dependencies import openpyxl
-from openpyxl.styles import Font
-from openpyxl.styles import PatternFill
-from tkinter import filedialog
-from tkinter import messagebox
-from tkinter import ttk
-import matplotlib.pyplot as plt
-import numpy as np
 import os
 import tkinter as tk
+from tkinter import filedialog, messagebox, ttk
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from openpyxl.styles import Font, PatternFill
+
 from hamlo.analysis.shaft_volume import calculate_shaft_volumes, shaft_volume_reference
 from hamlo.config import (
     SHAFT_VOLUME_MIN_HALF_POINTS,
@@ -18,7 +16,7 @@ from hamlo.config import (
     SHAFT_VOLUME_SECTORS,
     SHAFT_VOLUME_SOURCE,
 )
-
+from hamlo.io.dependencies import openpyxl
 
 
 class ShaftVolumePanel:

@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "plantuml.render": "Local",
+  "plantuml.exportFormat": "svg",
+  "plantuml.exportOutDir": "artifacts/plantuml_pdf",
+  "plantuml.exportSubFolder": false
+}

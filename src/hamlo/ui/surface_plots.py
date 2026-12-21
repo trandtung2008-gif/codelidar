@@ -1,16 +1,16 @@
 """Surface overlay and point inspection dialog."""
 
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-from matplotlib.backends.backend_tkagg import NavigationToolbar2Tk
+import tkinter as tk
 from tkinter import ttk
+
 import matplotlib.patheffects as path_effects
 import matplotlib.pyplot as plt
 import numpy as np
-import tkinter as tk
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
+
 from hamlo.analysis.surface import surface_core_filter
 from hamlo.config import SEC_SLICE_MAX_PTS
 from hamlo.geometry.cloud import subsample_points
-
 
 
 class SurfaceOverlayDialog:

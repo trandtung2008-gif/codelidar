@@ -15,37 +15,43 @@
     "symbol": "design_boundary",
     "kind": "function",
     "path": "src/hamlo/analysis/reference.py",
-    "line": 96
+    "line": 103
   },
   {
     "symbol": "surface_distance",
     "kind": "function",
     "path": "src/hamlo/analysis/reference.py",
-    "line": 130
+    "line": 137
+  },
+  {
+    "symbol": "reference_label",
+    "kind": "function",
+    "path": "src/hamlo/analysis/reference.py",
+    "line": 189
   },
   {
     "symbol": "analyse_stations",
     "kind": "function",
     "path": "src/hamlo/analysis/sections.py",
-    "line": 20
+    "line": 21
   },
   {
     "symbol": "summarise_surface_deviation",
     "kind": "function",
     "path": "src/hamlo/analysis/sections.py",
-    "line": 113
+    "line": 123
   },
   {
     "symbol": "station_summary",
     "kind": "function",
     "path": "src/hamlo/analysis/sections.py",
-    "line": 145
+    "line": 155
   },
   {
     "symbol": "section_specs",
     "kind": "function",
     "path": "src/hamlo/analysis/sections.py",
-    "line": 198
+    "line": 209
   },
   {
     "symbol": "_core_mask",
@@ -117,109 +123,109 @@
     "symbol": "estimate_normals",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 24
+    "line": 25
   },
   {
     "symbol": "surface_distances",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 48
+    "line": 49
   },
   {
     "symbol": "cluster_changed",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 90
+    "line": 91
   },
   {
     "symbol": "classify_surface_zone",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 112
+    "line": 113
   },
   {
     "symbol": "surface_core_filter",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 133
+    "line": 134
   },
   {
     "symbol": "summarise_surface",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 146
+    "line": 147
   },
   {
     "symbol": "recalc_threshold",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 207
+    "line": 208
   },
   {
     "symbol": "comparison_distances",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 221
+    "line": 222
   },
   {
     "symbol": "cycle_comparison",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 232
+    "line": 233
   },
   {
     "symbol": "analyse_surface",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 289
+    "line": 290
   },
   {
     "symbol": "surface_icp_note",
     "kind": "function",
     "path": "src/hamlo/analysis/surface.py",
-    "line": 391
+    "line": 392
   },
   {
     "symbol": "polar_theta_r",
     "kind": "function",
     "path": "src/hamlo/analysis/tunnel.py",
-    "line": 28
+    "line": 27
   },
   {
     "symbol": "stable_mask",
     "kind": "function",
     "path": "src/hamlo/analysis/tunnel.py",
-    "line": 35
+    "line": 34
   },
   {
     "symbol": "register_ransac",
     "kind": "function",
     "path": "src/hamlo/analysis/tunnel.py",
-    "line": 42
+    "line": 41
   },
   {
     "symbol": "bin_radius_grid",
     "kind": "function",
     "path": "src/hamlo/analysis/tunnel.py",
-    "line": 102
+    "line": 101
   },
   {
     "symbol": "build_radius_grid",
     "kind": "function",
     "path": "src/hamlo/analysis/tunnel.py",
-    "line": 151
+    "line": 150
   },
   {
     "symbol": "robust_peak",
     "kind": "function",
     "path": "src/hamlo/analysis/tunnel.py",
-    "line": 167
+    "line": 166
   },
   {
     "symbol": "robust_peak_grid",
     "kind": "function",
     "path": "src/hamlo/analysis/tunnel.py",
-    "line": 182
+    "line": 181
   },
   {
     "symbol": "main",
@@ -255,43 +261,43 @@
     "symbol": "voxel_downsample",
     "kind": "function",
     "path": "src/hamlo/geometry/cloud.py",
-    "line": 8
+    "line": 7
   },
   {
     "symbol": "subsample_points",
     "kind": "function",
     "path": "src/hamlo/geometry/cloud.py",
-    "line": 24
+    "line": 23
   },
   {
     "symbol": "icp_align",
     "kind": "function",
     "path": "src/hamlo/geometry/cloud.py",
-    "line": 32
+    "line": 31
   },
   {
     "symbol": "_mad_sigma",
     "kind": "function",
     "path": "src/hamlo/geometry/fitting.py",
-    "line": 8
+    "line": 7
   },
   {
     "symbol": "_safe_range",
     "kind": "function",
     "path": "src/hamlo/geometry/fitting.py",
-    "line": 17
+    "line": 16
   },
   {
     "symbol": "robust_plane_fit",
     "kind": "function",
     "path": "src/hamlo/geometry/fitting.py",
-    "line": 25
+    "line": 24
   },
   {
     "symbol": "robust_circle_fit",
     "kind": "function",
     "path": "src/hamlo/geometry/fitting.py",
-    "line": 56
+    "line": 55
   },
   {
     "symbol": "_natural_key",
@@ -309,225 +315,225 @@
     "symbol": "get_last_folder",
     "kind": "function",
     "path": "src/hamlo/io/discovery.py",
-    "line": 32
+    "line": 33
   },
   {
     "symbol": "read_e57_points",
     "kind": "function",
     "path": "src/hamlo/io/point_cloud.py",
-    "line": 11
+    "line": 13
   },
   {
     "symbol": "read_point_cloud",
     "kind": "function",
     "path": "src/hamlo/io/point_cloud.py",
-    "line": 69
+    "line": 71
   },
   {
     "symbol": "read_topcon_alg",
     "kind": "function",
     "path": "src/hamlo/io/topcon.py",
-    "line": 10
+    "line": 11
   },
   {
     "symbol": "validate_topcon_e57",
     "kind": "function",
     "path": "src/hamlo/io/topcon.py",
-    "line": 51
+    "line": 52
   },
   {
     "symbol": "DecompositionDialog",
     "kind": "class",
     "path": "src/hamlo/ui/section_dialog.py",
-    "line": 53,
+    "line": 48,
     "methods": [
       {
         "symbol": "__init__",
-        "line": 61
+        "line": 56
       },
       {
         "symbol": "_setup_ui",
-        "line": 92
+        "line": 87
       },
       {
         "symbol": "_view_items",
-        "line": 276
+        "line": 271
       },
       {
         "symbol": "_build_view_buttons",
-        "line": 298
+        "line": 293
       },
       {
         "symbol": "_apply_mode_texts",
-        "line": 310
+        "line": 305
       },
       {
         "symbol": "_entry_float",
-        "line": 350
+        "line": 345
       },
       {
         "symbol": "_set_entries",
-        "line": 356
+        "line": 351
       },
       {
         "symbol": "_load_and_process",
-        "line": 361
+        "line": 356
       },
       {
         "symbol": "_estimate_reference",
-        "line": 398
+        "line": 393
       },
       {
         "symbol": "_reset_design",
-        "line": 413
+        "line": 408
       },
       {
         "symbol": "_current_design",
-        "line": 419
+        "line": 414
       },
       {
         "symbol": "_refresh_design",
-        "line": 437
+        "line": 432
       },
       {
         "symbol": "_refresh_design_inner",
-        "line": 454
+        "line": 449
       },
       {
         "symbol": "_mm",
-        "line": 494
+        "line": 487
       },
       {
         "symbol": "_update_report",
-        "line": 499
+        "line": 492
       },
       {
         "symbol": "_fill_table",
-        "line": 761
+        "line": 762
       },
       {
         "symbol": "_update_trend",
-        "line": 783
+        "line": 784
       },
       {
         "symbol": "_set_surface_view",
-        "line": 847
+        "line": 848
       },
       {
         "symbol": "_plot_coords",
-        "line": 858
+        "line": 859
       },
       {
         "symbol": "_slice_marker_coords",
-        "line": 870
+        "line": 871
       },
       {
         "symbol": "_render_3d",
-        "line": 888
+        "line": 889
       },
       {
         "symbol": "_project_marker",
-        "line": 1046
+        "line": 1047
       },
       {
         "symbol": "_paint_3d",
-        "line": 1055
+        "line": 1056
       },
       {
         "symbol": "_blit_3d",
-        "line": 1163
+        "line": 1164
       },
       {
         "symbol": "_on_3d_press",
-        "line": 1179
+        "line": 1180
       },
       {
         "symbol": "_on_3d_move",
-        "line": 1192
+        "line": 1193
       },
       {
         "symbol": "_on_3d_release",
-        "line": 1201
+        "line": 1202
       },
       {
         "symbol": "_on_3d_scroll",
-        "line": 1206
+        "line": 1207
       },
       {
         "symbol": "_nearest_row",
-        "line": 1213
+        "line": 1214
       },
       {
         "symbol": "_draw_design_2d",
-        "line": 1218
+        "line": 1219
       },
       {
         "symbol": "_on_canvas_resize",
-        "line": 1300
+        "line": 1301
       },
       {
         "symbol": "_after_resize3d",
-        "line": 1311
+        "line": 1312
       },
       {
         "symbol": "_deferred_capture_bg",
-        "line": 1322
+        "line": 1323
       },
       {
         "symbol": "_invalidate_bg",
-        "line": 1332
+        "line": 1333
       },
       {
         "symbol": "_capture_slice_bg",
-        "line": 1337
+        "line": 1338
       },
       {
         "symbol": "_blit_slice",
-        "line": 1374
+        "line": 1375
       },
       {
         "symbol": "_paint_slice",
-        "line": 1390
+        "line": 1391
       },
       {
         "symbol": "_update_slice",
-        "line": 1397
+        "line": 1398
       },
       {
         "symbol": "_on_slider_s",
-        "line": 1508
+        "line": 1509
       },
       {
         "symbol": "_run_slice_job",
-        "line": 1524
+        "line": 1525
       },
       {
         "symbol": "_flush_slider",
-        "line": 1530
+        "line": 1531
       },
       {
         "symbol": "_on_profile_mode_change",
-        "line": 1540
+        "line": 1541
       },
       {
         "symbol": "_on_file_change",
-        "line": 1546
+        "line": 1547
       },
       {
         "symbol": "_open_other_file",
-        "line": 1558
+        "line": 1559
       },
       {
         "symbol": "_export_png",
-        "line": 1576
+        "line": 1577
       },
       {
         "symbol": "_export_excel",
-        "line": 1585
+        "line": 1586
       },
       {
         "symbol": "_on_close",
-        "line": 1715
+        "line": 1719
       }
     ]
   },
@@ -535,79 +541,79 @@
     "symbol": "ShaftVolumePanel",
     "kind": "class",
     "path": "src/hamlo/ui/shaft_volume_panel.py",
-    "line": 24,
+    "line": 22,
     "methods": [
       {
         "symbol": "__init__",
-        "line": 27
+        "line": 25
       },
       {
         "symbol": "refresh_inputs",
-        "line": 95
+        "line": 93
       },
       {
         "symbol": "_set_columns",
-        "line": 115
+        "line": 113
       },
       {
         "symbol": "_table",
-        "line": 122
+        "line": 120
       },
       {
         "symbol": "_invalidate",
-        "line": 135
+        "line": 133
       },
       {
         "symbol": "_set_scope",
-        "line": 144
+        "line": 142
       },
       {
         "symbol": "_missing_z_text",
-        "line": 185
+        "line": 183
       },
       {
         "symbol": "calculate",
-        "line": 198
+        "line": 196
       },
       {
         "symbol": "_scope_text",
-        "line": 223
+        "line": 221
       },
       {
         "symbol": "_summary_rows",
-        "line": 237
+        "line": 235
       },
       {
         "symbol": "_section_rows",
-        "line": 247
+        "line": 245
       },
       {
         "symbol": "_section_headers",
-        "line": 258
+        "line": 256
       },
       {
         "symbol": "_interval_rows",
-        "line": 265
+        "line": 263
       },
       {
         "symbol": "_fill_interval_table",
-        "line": 275
+        "line": 273
       },
       {
         "symbol": "_fill_tables",
-        "line": 291
+        "line": 289
       },
       {
         "symbol": "_draw_section",
-        "line": 308
+        "line": 306
       },
       {
         "symbol": "export",
-        "line": 331
+        "line": 329
       },
       {
         "symbol": "_workbook",
-        "line": 345
+        "line": 343
       }
     ]
   },
@@ -615,159 +621,163 @@
     "symbol": "SurfaceMonitorApp",
     "kind": "class",
     "path": "src/hamlo/ui/surface_app.py",
-    "line": 47,
+    "line": 39,
     "methods": [
       {
         "symbol": "__init__",
-        "line": 55
+        "line": 47
       },
       {
         "symbol": "setup_ui",
-        "line": 84
+        "line": 77
       },
       {
         "symbol": "load_startup_pair",
-        "line": 279
+        "line": 272
       },
       {
         "symbol": "auto_load_folder",
-        "line": 319
+        "line": 312
       },
       {
         "symbol": "_update_scope_note",
-        "line": 344
+        "line": 337
       },
       {
         "symbol": "_ask_file_count",
-        "line": 357
+        "line": 350
       },
       {
         "symbol": "load_paths",
-        "line": 373
+        "line": 366
       },
       {
         "symbol": "selected_alg_file",
-        "line": 389
+        "line": 390
       },
       {
         "symbol": "update_alg_controls",
-        "line": 397
+        "line": 398
       },
       {
         "symbol": "set_topcon_alg",
-        "line": 411
+        "line": 412
+      },
+      {
+        "symbol": "_close_result_windows",
+        "line": 435
       },
       {
         "symbol": "_clear_surface_result",
-        "line": 434
+        "line": 444
       },
       {
         "symbol": "set_reference_file",
-        "line": 440
+        "line": 451
       },
       {
         "symbol": "choose_topcon_alg",
-        "line": 463
+        "line": 474
       },
       {
         "symbol": "show_topcon_alg",
-        "line": 478
-      },
-      {
-        "symbol": "clear_topcon_alg",
         "line": 489
       },
       {
+        "symbol": "clear_topcon_alg",
+        "line": 500
+      },
+      {
         "symbol": "add_files_dialog",
-        "line": 494
+        "line": 505
       },
       {
         "symbol": "remove_selected",
-        "line": 510
+        "line": 521
       },
       {
         "symbol": "refresh_listbox",
-        "line": 543
+        "line": 555
       },
       {
         "symbol": "_rebuild_day_menu",
-        "line": 556
+        "line": 568
       },
       {
         "symbol": "_sync_pair_combos",
-        "line": 597
+        "line": 609
       },
       {
         "symbol": "_selected_surface_pair",
-        "line": 606
+        "line": 618
       },
       {
         "symbol": "_show_pair",
-        "line": 622
+        "line": 634
       },
       {
         "symbol": "open_surface_overlay",
-        "line": 635
+        "line": 647
       },
       {
         "symbol": "open_shaft_volume",
-        "line": 659
+        "line": 674
       },
       {
         "symbol": "_refresh_shaft_volume",
-        "line": 663
+        "line": 678
       },
       {
         "symbol": "set_day",
-        "line": 673
+        "line": 688
       },
       {
         "symbol": "_fill_cycle_tables",
-        "line": 684
+        "line": 699
       },
       {
         "symbol": "_on_cycle_row_select",
-        "line": 718
+        "line": 733
       },
       {
         "symbol": "on_filter_obs_change",
-        "line": 734
+        "line": 749
       },
       {
         "symbol": "on_threshold_change",
-        "line": 737
+        "line": 752
       },
       {
         "symbol": "_cloud_before_icp",
-        "line": 748
+        "line": 764
       },
       {
         "symbol": "run_analysis",
-        "line": 756
+        "line": 772
       },
       {
         "symbol": "update_report",
-        "line": 788
+        "line": 809
       },
       {
         "symbol": "_draw_change_bars",
-        "line": 873
+        "line": 900
       },
       {
         "symbol": "draw_plots",
-        "line": 892
+        "line": 920
       },
       {
         "symbol": "view_3d",
-        "line": 1156
+        "line": 1184
       },
       {
         "symbol": "export_excel",
-        "line": 1207
+        "line": 1227
       },
       {
         "symbol": "open_surface_decomposition_dialog",
-        "line": 1442
+        "line": 1470
       }
     ]
   },
@@ -815,79 +825,79 @@
     "symbol": "MultiDayTunnelApp",
     "kind": "class",
     "path": "src/hamlo/ui/tunnel_app.py",
-    "line": 35,
+    "line": 31,
     "methods": [
       {
         "symbol": "__init__",
-        "line": 36
+        "line": 32
       },
       {
         "symbol": "setup_ui",
-        "line": 53
+        "line": 49
       },
       {
         "symbol": "natural_key",
-        "line": 133
+        "line": 129
       },
       {
         "symbol": "discover_data_files",
-        "line": 136
+        "line": 132
       },
       {
         "symbol": "auto_load_folder",
-        "line": 149
+        "line": 145
       },
       {
         "symbol": "switch_to_surface",
-        "line": 157
+        "line": 153
       },
       {
         "symbol": "load_single_file",
-        "line": 162
+        "line": 158
       },
       {
         "symbol": "refresh_listbox",
-        "line": 186
+        "line": 182
       },
       {
         "symbol": "add_files_dialog",
-        "line": 192
+        "line": 188
       },
       {
         "symbol": "remove_selected_file",
-        "line": 210
+        "line": 206
       },
       {
         "symbol": "create_extra_day_las",
-        "line": 232
+        "line": 228
       },
       {
         "symbol": "open_surface_decomposition_dialog",
-        "line": 268
+        "line": 264
       },
       {
         "symbol": "view_all_3d",
-        "line": 278
+        "line": 274
       },
       {
         "symbol": "get_slice_metrics",
-        "line": 338
+        "line": 334
       },
       {
         "symbol": "set_z",
-        "line": 368
+        "line": 364
       },
       {
         "symbol": "on_slider_change",
-        "line": 372
+        "line": 368
       },
       {
         "symbol": "update_analysis",
-        "line": 376
+        "line": 372
       },
       {
         "symbol": "export_formatted_excel",
-        "line": 498
+        "line": 494
       }
     ]
   },
@@ -895,21 +905,21 @@
     "symbol": "_project3d",
     "kind": "function",
     "path": "src/hamlo/ui/viewer.py",
-    "line": 8
+    "line": 7
   },
   {
     "symbol": "Fast3DViewer",
     "kind": "class",
     "path": "src/hamlo/ui/viewer.py",
-    "line": 45,
+    "line": 44,
     "methods": [
       {
         "symbol": "__init__",
-        "line": 58
+        "line": 57
       },
       {
         "symbol": "_render",
-        "line": 157
+        "line": 156
       },
       {
         "symbol": "_artists",

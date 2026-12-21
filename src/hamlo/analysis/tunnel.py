@@ -1,10 +1,10 @@
 """Horizontal tunnel registration and radius-grid processing."""
 
-from scipy.ndimage import gaussian_filter1d
-from scipy.ndimage import median_filter
+import numpy as np
+from scipy.ndimage import gaussian_filter1d, median_filter
 from scipy.optimize import least_squares
 from scipy.signal import savgol_filter
-import numpy as np
+
 from hamlo.config import (
     GAUSS_SIGMA_Z,
     MEDFILT_SIZE,
@@ -22,7 +22,6 @@ from hamlo.config import (
     STD_THETA,
     Z_LEVELS,
 )
-
 
 
 def polar_theta_r(xy):

@@ -1,27 +1,22 @@
 """Tk dialog for decomposition and section analysis."""
 
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-from matplotlib.patches import Rectangle
-from matplotlib.patches import Wedge
-from hamlo.io.dependencies import openpyxl
-from openpyxl.styles import Alignment
-from openpyxl.styles import Border
-from openpyxl.styles import Font
-from openpyxl.styles import PatternFill
-from openpyxl.styles import Side
-from openpyxl.utils import get_column_letter
-from tkinter import filedialog
-from tkinter import messagebox
-from tkinter import ttk
+import os
+import tkinter as tk
+from tkinter import filedialog, messagebox, ttk
+
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import numpy as np
-import os
-import tkinter as tk
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from matplotlib.patches import Rectangle, Wedge
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
+
 from hamlo.analysis.reference import (
     design_boundary,
     design_from_params,
     estimate_design,
+    reference_label,
     surface_distance,
 )
 from hamlo.analysis.sections import (
@@ -45,9 +40,9 @@ from hamlo.config import (
     SEC_UB_TOL,
 )
 from hamlo.geometry.axes import find_tunnel_axis_and_boundaries
+from hamlo.io.dependencies import openpyxl
 from hamlo.io.point_cloud import read_point_cloud
 from hamlo.ui.viewer import _project3d
-
 
 
 class DecompositionDialog(tk.Toplevel):
@@ -475,9 +470,7 @@ class DecompositionDialog(tk.Toplevel):
             self.cur_s = round(0.5 * (s_min + s_max), 1)
             self.scale_s.set(self.cur_s)
 
-        src = ("THIẾT KẾ NHẬP TAY" if self.design.get("source") == "manual"
-               else ("MẶT BAO THỰC ĐO (đoạn đáy giếng)" if mode == "shaft"
-                     else "MẶT BAO THỰC ĐO (đoạn đầu hầm)"))
+        src = reference_label(self.design)
         if mode == "shaft" and self.design["type"] == "circular":
             size_txt = "D=%.2f m (R=%.2f m)" % (2.0 * self.design["R"], self.design["R"])
         elif mode == "shaft":
@@ -504,7 +497,6 @@ class DecompositionDialog(tk.Toplevel):
         sm = self.summary or {}
         dev = self.surf_dev or {}
         mode_type = ax["mode_type"]
-        is_room = mode_type == "room_shaft"
         is_shaft = mode_type == "shaft"
         specs = section_specs(mode_type)
 
@@ -550,9 +542,9 @@ class DecompositionDialog(tk.Toplevel):
             lines.append("• Nguồn: THIẾT KẾ NHẬP TAY (B, H, u0, cao độ sàn)")
         else:
             sr = d.get("s_ref", ax["s_bounds"])
-            lines.append("• Nguồn: MẶT BAO THỰC ĐO của đoạn %s = %.2f → %.2f m%s"
-                         % ("Z" if is_shaft else "S", sr[0], sr[1],
-                            " (đoạn đáy giếng)" if is_shaft else ""))
+            lines.append("• Nguồn: " + reference_label(d))
+            lines.append("  Phạm vi %s = %.2f → %.2f m; %s điểm tham chiếu"
+                         % ("Z" if is_shaft else "S", sr[0], sr[1], d.get("n_ref", "?")))
             lines.append("  (chưa có bản vẽ thiết kế nên dùng mốc nội bộ; kết quả so với mốc này)")
         lines.append("• Loại tiết diện    : %s" % {"horseshoe": "Móng ngựa (sàn phẳng + vòm bán nguyệt)",
                                                     "circular": "Tròn",
@@ -628,7 +620,7 @@ class DecompositionDialog(tk.Toplevel):
         lines.append("=" * 56)
         lines.append("4. TIẾT DIỆN CHUẨN THEO TRẠM")
         lines.append("-" * 56)
-        swing = 0.0
+        swing = float("nan")
         ps = "Z" if is_shaft else "S"
         along = "theo chiều sâu" if is_shaft else "dọc tuyến"
         if sm.get("n_total"):
@@ -640,11 +632,17 @@ class DecompositionDialog(tk.Toplevel):
                             100.0 * sm["n_pass"] / max(1, sm["n_ok"])))
             if is_shaft:
                 R0 = float(d.get("R") or 0.0)
-                lines.append("• Bán kính thành TB  : %.3f m (Z=%.2f) … %.3f m (Z=%.2f) | chuẩn R = %.3f m"
-                             % (R0 + sm.get("dr_min", 0.0), sm.get("dr_min_s", 0.0),
-                                R0 + sm.get("dr_max", 0.0), sm.get("dr_max_s", 0.0), R0))
-                lines.append("• Dao động bán kính  : %.0f mm (trên toàn chiều sâu khảo sát)"
-                             % (sm.get("dr_span", 0.0) * 1000.0))
+                if sm.get("n_dr", 0):
+                    lines.append("• Bán kính tại trạm có số đo: %.3f m (Z=%.2f) … %.3f m (Z=%.2f) | chuẩn R = %.3f m"
+                                 % (R0 + sm["dr_min"], sm["dr_min_s"],
+                                    R0 + sm["dr_max"], sm["dr_max_s"], R0))
+                else:
+                    lines.append("• Bán kính theo trạm: chưa có số đo hợp lệ.")
+                if sm.get("n_dr", 0) >= 2:
+                    lines.append("• Dao động bán kính tại các trạm có số đo: %.0f mm"
+                                 % (sm["dr_span"] * 1000.0))
+                else:
+                    lines.append("• Dao động bán kính: cần ít nhất hai trạm có số đo.")
                 lines.append("• Tiêu chí giếng     : |ΔR| ≤ %.0f mm và 95%% điểm thành trong ±%.0f mm"
                              % (SEC_SHAFT_RADIAL_TOL * 1000.0, SEC_SHAFT_SPREAD_TOL * 1000.0))
             if sm.get("worst"):
@@ -666,7 +664,8 @@ class DecompositionDialog(tk.Toplevel):
                 if is_shaft:
                     # Voi gieng, xu huong doc truc = thay doi BAN KINH TRUNG BINH
                     # giua tram dau va tram cuoi (khong dung p99.5 tung diem).
-                    swing = abs(float(sm.get("dr_last", 0.0)) - float(sm.get("dr_first", 0.0))) * 1000.0
+                    swing = (abs(sm["dr_last"] - sm["dr_first"]) * 1000.0
+                             if sm.get("n_dr", 0) >= 2 else float("nan"))
                 if swing > 50.0:
                     lines.append("• [!] Tiết diện thay đổi %.0f mm %s (loe ra hoặc thu nhỏ)"
                                  % (swing, along))
@@ -726,13 +725,15 @@ class DecompositionDialog(tk.Toplevel):
             if bad_fit:
                 verdict = "CẦN KIỂM TRA: mô hình chuẩn không khớp dữ liệu"
                 col = "#b45309"
+            elif sm["n_ok"] < 2 or sm["n_ok"] < sm["n_total"]:
+                verdict = "KHÔNG ĐỦ DỮ LIỆU: chưa thể kết luận toàn phạm vi"
+                col = "#b45309"
             elif swing > 50.0:
                 verdict = "THEO DÕI: tiết diện thay đổi %.0f mm %s" % (
                     swing, "theo chiều sâu" if is_shaft else "dọc tuyến")
                 col = "#b45309"
             elif ratio >= 0.95:
-                verdict = "ĐẠT: tiết diện ổn định trên toàn %s" % (
-                    "chiều sâu" if is_shaft else "tuyến")
+                verdict = "TRONG DUNG SAI tại ít nhất 95% trạm có số đo"
                 col = "#059669"
             elif ratio >= 0.70:
                 verdict = "THEO DÕI: có trạm vượt dung sai cục bộ"
@@ -1614,7 +1615,10 @@ class DecompositionDialog(tk.Toplevel):
                 ("%s (m)" % ax["u_name"], "%.2f → %.2f" % ax["u_bounds"]),
                 ("%s (m)" % ax["v_name"], "%.2f → %.2f" % ax["v_bounds"]),
                 ("Nguồn tiết diện chuẩn",
-                 "Thiết kế nhập tay" if d.get("source") == "manual" else "Mặt bao thực đo đoạn đầu"),
+                 reference_label(d)),
+                ("Khoảng tham chiếu thực dùng (m)",
+                 "%.3f → %.3f" % tuple(d["s_ref"]) if "s_ref" in d else "Không áp dụng"),
+                ("Số điểm tham chiếu", d.get("n_ref")),
                 ("Loại tiết diện", d["type"]),
                 ("B (m)", round(d["B"], 3)),
                 ("H (m)", round(d["H"], 3)),

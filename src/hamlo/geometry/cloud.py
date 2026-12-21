@@ -1,8 +1,7 @@
 """Point sampling and ICP alignment."""
 
-from scipy.spatial import cKDTree
 import numpy as np
-
+from scipy.spatial import cKDTree
 
 
 def voxel_downsample(P, size, max_cells=(1 << 21) - 1):

@@ -1,23 +1,19 @@
 """Legacy horizontal tunnel analysis window."""
 
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-from hamlo.io.dependencies import openpyxl
-from openpyxl.styles import Alignment
-from openpyxl.styles import Border
-from openpyxl.styles import Font
-from openpyxl.styles import PatternFill
-from openpyxl.styles import Side
-from openpyxl.utils import get_column_letter
-from tkinter import filedialog
-from tkinter import messagebox
 import glob
+import os
+import re
+import tkinter as tk
+from tkinter import filedialog, messagebox
+
 import laspy
 import matplotlib.cm as cm
 import matplotlib.pyplot as plt
 import numpy as np
-import os
-import re
-import tkinter as tk
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
+
 from hamlo.analysis.tunnel import (
     build_radius_grid,
     register_ransac,
@@ -26,10 +22,10 @@ from hamlo.analysis.tunnel import (
 )
 from hamlo.config import DATA_DIR, INPUT_EXTS, R0, STD_THETA, Z_LEVELS
 from hamlo.geometry.axes import evaluate_tunnel_data
+from hamlo.io.dependencies import openpyxl
 from hamlo.io.point_cloud import read_point_cloud
 from hamlo.ui.section_dialog import DecompositionDialog
 from hamlo.ui.viewer import Fast3DViewer
-
 
 
 class MultiDayTunnelApp:
@@ -516,9 +512,9 @@ class MultiDayTunnelApp:
         for d in range(2, n_days + 1):
             headers.append(f"Tăng thêm so Ngày {d-1} (mm)")
         headers.extend([
-            f"Tốc độ lún TB (mm/ngày)",
+            "Tốc độ lún TB (mm/ngày)",
             f"Diện tích còn lại Ngày {n_days} (m²)",
-            f"Tiết diện thu hẹp ΔS (cm²)",
+            "Tiết diện thu hẹp ΔS (cm²)",
             "Mức độ cảnh báo"
         ])
 
@@ -558,7 +554,6 @@ class MultiDayTunnelApp:
 
         # 3. Tính toán và ghi dữ liệu từng mặt cắt vào từng cột riêng biệt
         base_fp = self.file_paths[0]
-        last_fp = self.file_paths[-1]
 
         fill_safe = PatternFill(start_color="E8F5E9", end_color="E8F5E9", fill_type="solid")
         fill_warn = PatternFill(start_color="FFF3E0", end_color="FFF3E0", fill_type="solid")

@@ -1,10 +1,11 @@
 """Topcon ALG transforms and E57 header validation."""
 
-from zipfile import ZipFile
-import numpy as np
 import os
-from hamlo.io.dependencies import pye57
+from zipfile import ZipFile
 
+import numpy as np
+
+from hamlo.io.dependencies import pye57
 
 
 def read_topcon_alg(path):

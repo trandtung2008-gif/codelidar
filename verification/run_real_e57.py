@@ -144,14 +144,20 @@ def main():
         prior_delta = {name: float(np.nanmax(np.abs(np.array([d[name] for d in summary]) -
                                 np.array([d[name] for d in old_result["with_icp"]]))))
                        for name in ("valid_pct", "median_abs_mm", "changed_pct")}
-    tracked = dict(upstream_commit=PIN, upstream_blob_sha256=hashlib.sha256(payload).hexdigest(),
+    tracked = dict(current_commit=subprocess.check_output(
+                       ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
+                   worktree_dirty=bool(subprocess.check_output(
+                       ["git", "-C", str(ROOT), "status", "--porcelain"])),
+                   runner_sha256=digest(Path(__file__)), upstream_commit=PIN, upstream_blob_sha256=hashlib.sha256(payload).hexdigest(),
                    source_files={str(p.relative_to(ROOT)).replace("\\","/"): digest(p)
                                  for p in sorted((ROOT / "src").rglob("*.py"))})
     result = dict(tracked=tracked, environment=dict(python=sys.version, numpy=np.__version__,
                   scipy=scipy.__version__, pye57=str(pye57.__version__.__version__)),
                   input_cap=args.point_cap, inputs=input_data,
                   settings=dict(reference="29.e57", threshold_mm=50, icp=True,
-                                obstacle_filter=False, alg="not used"),
+                                obstacle_filter=False, alg="not used",
+                                e57_sample_seed=42, section_sample_seed=42,
+                                section_point_cap=args.section_cap),
                   parity=match, max_distance_diff_mm=maxdiff, prior_modular_delta=prior_delta,
                   elapsed_s=dict(upstream=upstream_s, modular=modular_s),
                   core_count=len(b["cores"]), days=summary,

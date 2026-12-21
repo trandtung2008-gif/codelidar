@@ -23,3 +23,7 @@ Luồng vào: `PhanMem_QuanTrac_HamLo.py` hoặc `python -m hamlo` → GUI → m
 - [Activity: kiểm hỗ trợ và tính thể tích](uml/activity_shaft_volume.puml).
 - [Activity: trích tiết diện và xác nhận chuẩn](uml/activity_sections.puml).
 - [Activity: kiểm thử đối chiếu](uml/activity_validation.puml).
+
+## Hợp đồng và cập nhật chỉ mục
+
+Xem [ARCHITECTURE](ARCHITECTURE.md) về đơn vị, NaN, `comparison_distances`, nguồn chuẩn `reference_label` và vị trí điểm lõi khi vẽ 3D. Chạy `python -B scripts/update_code_index.py` để tạo lại `CODE_SYMBOLS.json` sau khi đổi mã. [Xuất PDF UML](PLANTUML_VSCODE.md).

@@ -1,8 +1,8 @@
 """Profile design and signed distance to a reference boundary."""
 
 import numpy as np
-from hamlo.geometry.fitting import robust_circle_fit
 
+from hamlo.geometry.fitting import robust_circle_fit
 
 
 def design_from_params(ptype, B, H, u0, v_f):
@@ -58,6 +58,10 @@ def estimate_design(P, ptype, s_lo, s_hi, mode="tunnel"):
          "B": W, "H": H0, "R": 0.5 * W, "v_s": v_f, "vc": v_f + 0.5 * H0,
          "source": "auto", "rms": 0.0, "s_ref": (float(s_lo), float(s_hi)),
          "n_ref": int(len(Q))}
+    d["requested_s_ref"] = (float(s_lo), float(s_hi))
+    d["reference_scope"] = "whole_cloud_fallback" if int(m.sum()) < 200 else "interval"
+    if d["reference_scope"] == "whole_cloud_fallback":
+        d["s_ref"] = (float(P[:, 1].min()), float(P[:, 1].max()))
     if mode == "shaft":
         if ptype == "circular" and len(P) >= 100:
             # Fit trên TOÀN BỘ điểm (không chỉ đới đáy): đáy giếng là một đĩa
@@ -69,6 +73,9 @@ def estimate_design(P, ptype, s_lo, s_hi, mode="tunnel"):
             if np.isfinite(R) and 0.30 * span <= R <= 0.85 * span and rms < 0.05:
                 d.update(u0=float(uc), vc=float(vc), R=float(R),
                          v_f=float(vc - R), B=2.0 * R, H=2.0 * R, rms=float(rms))
+                d.update(reference_scope="whole_cloud", n_ref=len(P[::st]),
+                         sample_stride=st,
+                         s_ref=(float(P[:, 1].min()), float(P[:, 1].max())))
                 return d
         d.update(B=W, H=H0, R=0.0, vc=v_f + 0.5 * H0)
         return d
@@ -177,3 +184,15 @@ def surface_distance(u, v, labels, design, segs=None):
         sd[i0:i0 + chunk] = (-D[j, 1] * ex[rows, j] + D[j, 0] * ey[rows, j]) / L[j]
     out[m] = sd
     return out
+
+
+def reference_label(design):
+    """Describe the actual input scope of the fitted reference."""
+    if design.get("source") == "manual":
+        return "THIẾT KẾ NHẬP TAY"
+    scope = design.get("reference_scope", "interval")
+    if scope == "whole_cloud":
+        return "MẶT BAO THỰC ĐO (toàn bộ mây điểm của file, có lấy mẫu)"
+    if scope == "whole_cloud_fallback":
+        return "MẶT BAO THỰC ĐO (toàn bộ mây điểm do đoạn chọn thiếu điểm)"
+    return "MẶT BAO THỰC ĐO (đoạn tham chiếu)"

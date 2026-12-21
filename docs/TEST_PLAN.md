@@ -11,6 +11,17 @@
 | P07 | GUI: đổi mốc, chồng lớp, xuất; một tệp để trích tiết diện | Thông báo/cửa sổ đúng, tạo đúng tệp vào thư mục dùng thử, input không thay đổi. Smoke test mở cửa sổ không chứng minh cả luồng. | FR-01/03/06, NFR-01/02 |
 | P08 | Đối chiếu manifest E57 với hồ sơ GIS-03 | Hash và định danh đúng; tên gợi ý trong JSON không đủ để ghép cặp cho phép áp dụng ALG. | FR-04, NFR-02 |
 
+## Bổ sung sau rà soát
+
+| Ca | Dữ liệu/thiết lập | Kỳ vọng và trạng thái |
+|---|---|---|
+| P09 | Rỗng/một trạm/một trạm thiếu; bước 0/âm/NaN/Inf/quá nhỏ; CSV thiếu điểm/cột | Giữ số đo hợp lệ, thống kê thiếu không bằng 0; báo cáo không kết luận toàn phạm vi; tham số sai bị chặn trước tính. Đã kiểm tự động. |
+| P10 | Tk thật thêm/xóa/nạp lỗi, mở 3D/chồng lớp; gán ALG hai lần | Hủy đúng kết quả cũ; nạp thất bại hoàn toàn giữ kết quả; ALG không tích lũy. Đã kiểm với dữ liệu tổng hợp. |
+| P11 | Trụ thuôn, Z không chia hết, hai tập thiếu cung, thiếu chiều cao, tịnh tiến; Tk xuất/đọc Excel | Đúng sai số hình thang và đáp án đa giác độc lập; không nối phần thiếu; đổi tham số/dữ liệu khóa xuất; lỗi lưu có thông báo. Đã kiểm. |
+| P12 | Cung hẹp/nửa vòng/mật độ không đều; thành lệch ±100/±200 mm và vật cản | Đo giới hạn của phương pháp. Ca hẹp vẫn PASS, ±200 mm bị loại hết: KNOWN_LIMITATION, không phải nghiệm thu đạt. |
+
+Kết quả mới ở [FOLLOWUP_REVIEW](FOLLOWUP_REVIEW.md), [bằng chứng bộ kiểm tra](../verification/followup_checks.json) và [đối chứng hình học](../verification/geometry_followup.json). Hai test mô tả giới hạn trong tổng 73 ca phải được đọc riêng với các test chấp nhận hành vi đã sửa.
+
 ## Dữ liệu dùng lại
 
 - Từ thư mục cùng cấp với repo: `../evaluation/DATA_MANIFEST.csv`, `data/e57/{29,31,32}.e57`, ca đối chứng dưới `ground_truth/`, và `evidence/` lịch sử. Dùng bản sao, không tải lại NAS.

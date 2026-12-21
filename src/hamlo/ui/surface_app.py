@@ -1,24 +1,17 @@
 """Main surface comparison app, startup pair and report export."""
 
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-from hamlo.io.dependencies import HAS_PYE57, openpyxl
-from openpyxl.styles import Alignment
-from openpyxl.styles import Border
-from openpyxl.styles import Font
-from openpyxl.styles import PatternFill
-from openpyxl.styles import Side
-from openpyxl.utils import get_column_letter
-from scipy.spatial import cKDTree
-from tkinter import filedialog
-from tkinter import messagebox
-from tkinter import simpledialog
-from tkinter import ttk
 import json
-import matplotlib.pyplot as plt
-import numpy as np
 import os
 import time
 import tkinter as tk
+from tkinter import filedialog, messagebox, simpledialog, ttk
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
+
 from hamlo.analysis.surface import (
     analyse_surface,
     comparison_distances,
@@ -33,7 +26,7 @@ from hamlo.config import (
     SURF_STARTUP_CONFIG,
     SURF_THRESHOLD_MM,
 )
-from hamlo.geometry.cloud import subsample_points
+from hamlo.io.dependencies import HAS_PYE57, openpyxl
 from hamlo.io.discovery import discover_files_in, get_last_folder
 from hamlo.io.point_cloud import read_point_cloud
 from hamlo.io.topcon import read_topcon_alg, validate_topcon_e57
@@ -41,7 +34,6 @@ from hamlo.ui.section_dialog import DecompositionDialog
 from hamlo.ui.shaft_volume_panel import ShaftVolumePanel
 from hamlo.ui.surface_plots import SurfaceOverlayDialog
 from hamlo.ui.viewer import Fast3DViewer
-
 
 
 class SurfaceMonitorApp:
@@ -71,6 +63,7 @@ class SurfaceMonitorApp:
         self.scope_note = ""       # "Dùng 3/50 file trong thư mục" — để báo cáo không hiểu sai phạm vi
         self.total_files = 0
         self._viewer = None
+        self._overlays = []
         self._day_map = {}
         self._prev_map = {}
 
@@ -371,6 +364,7 @@ class SurfaceMonitorApp:
         return int(min(max(2, int(n)), total))
 
     def load_paths(self, paths):
+        added = False
         for p in paths:
             if p in self.clouds:
                 continue
@@ -379,10 +373,17 @@ class SurfaceMonitorApp:
                 C = read_point_cloud(p)
                 self.clouds[p] = C
                 self.file_paths.append(p)
+                added = True
                 self.load_info[p] = (len(C), time.perf_counter() - t0)
             except Exception as e:
                 messagebox.showerror("Lỗi đọc file",
                                      "Không đọc được %s:\n%s" % (os.path.basename(p), e))
+        if added:
+            self._clear_surface_result()
+            self.draw_plots()
+            self.lbl_status.config(text="ĐÃ ĐỔI DỮ LIỆU · BẤM PHÂN TÍCH LẠI", bg="#fff9c4")
+            self.txt_report.delete("1.0", tk.END)
+            self.txt_report.insert(tk.END, "Đã nạp thêm file; bấm PHÂN TÍCH LẠI để cập nhật kết quả.")
         self.refresh_listbox()
         self._rebuild_day_menu()
 
@@ -431,8 +432,18 @@ class SurfaceMonitorApp:
                                % os.path.basename(path))
         self.draw_plots()
 
+    def _close_result_windows(self):
+        if self._viewer is not None:
+            plt.close(self._viewer.fig)
+            self._viewer = None
+        for overlay in self._overlays:
+            if overlay.window.winfo_exists():
+                overlay._close()
+        self._overlays.clear()
+
     def _clear_surface_result(self):
         self.result = self.comp = None
+        self._close_result_windows()
         for table in (self.tree_cycles, self.tree_pairs):
             for item in table.get_children():
                 table.delete(item)
@@ -527,7 +538,8 @@ class SurfaceMonitorApp:
                 self.load_info.pop(p, None)
                 removed_count += 1
 
-        self.result = None
+        self._clear_surface_result()
+        self.draw_plots()
         self._update_scope_note("đã bớt thủ công")
         self.refresh_listbox()
         self._rebuild_day_menu()
@@ -654,7 +666,10 @@ class SurfaceMonitorApp:
                     rotation, translation = day["icp_transform"]
                     position = rotation @ position + translation
             stations.append(position)
-        return SurfaceOverlayDialog(self.root, clouds, names, notes, self.result, pair, stations=stations)
+        self._overlays = [dialog for dialog in self._overlays if dialog.window.winfo_exists()]
+        dialog = SurfaceOverlayDialog(self.root, clouds, names, notes, self.result, pair, stations=stations)
+        self._overlays.append(dialog)
+        return dialog
 
     def open_shaft_volume(self):
         self.plot_tabs.select(self.volume_tab)
@@ -738,6 +753,7 @@ class SurfaceMonitorApp:
         thr = float(value)
         self.lbl_thr.config(text="Ngưỡng độ lệch: %d mm" % int(thr))
         if self.result is not None:
+            self._close_result_windows()
             filter_obs = bool(self.var_filter_obs.get()) if hasattr(self, "var_filter_obs") else False
             recalc_threshold(self.result, thr, filter_obstacles=filter_obs)
             self.comp = cycle_comparison(self.result, self.file_paths)
@@ -754,9 +770,13 @@ class SurfaceMonitorApp:
         return points @ matrix[:3, :3].T + matrix[:3, 3]
 
     def run_analysis(self):
+        self._clear_surface_result()
+        self.draw_plots()
+        self.txt_report.delete("1.0", tk.END)
         if len(self.file_paths) < 2:
             self.txt_report.delete("1.0", tk.END)
             self.txt_report.insert(tk.END, "Cần ít nhất 2 file để so sánh.")
+            self.lbl_status.config(text="CẦN ÍT NHẤT 2 FILE", bg="#fff9c4", fg="#5d4037")
             return
         self.lbl_status.config(text="ĐANG PHÂN TÍCH...", bg="#fff9c4")
         self.root.update_idletasks()
@@ -770,6 +790,7 @@ class SurfaceMonitorApp:
                                   filter_obstacles=filter_obs,
                                   reference_alg=reference[1] if reference else None)
         except Exception as e:
+            self.txt_report.insert(tk.END, "Phân tích thất bại; kết quả cũ đã được xóa.\n" + str(e))
             messagebox.showerror("Lỗi phân tích", str(e))
             self.lbl_status.config(text="LỖI PHÂN TÍCH", bg="#d32f2f")
             return
@@ -856,7 +877,13 @@ class SurfaceMonitorApp:
         self.txt_report.insert(tk.END, "\n".join(lines))
 
         worst = max((d["changed_pct"] for d in res["days"][1:] if d["valid_n"]), default=None)
-        if worst is None:
+        missing = sum(d["valid_n"] == 0 for d in res["days"][1:])
+        if missing and worst is not None:
+            self.lbl_status.config(
+                text="KHÔNG ĐỦ DỮ LIỆU: %d file không có lõi hợp lệ;\n"
+                     "các file có dữ liệu: tối đa %.1f%% vượt ngưỡng" % (missing, worst),
+                bg="#fff9c4", fg="#5d4037")
+        elif worst is None:
             self.lbl_status.config(text="CHƯA CÓ ĐIỂM LÕI SO SÁNH HỢP LỆ", bg="#fff9c4", fg="#5d4037")
         elif worst >= 30.0:
             self.lbl_status.config(text="CẢNH BÁO: %.0f%% điểm lõi hợp lệ vượt ngưỡng\n"
@@ -873,7 +900,8 @@ class SurfaceMonitorApp:
     def _draw_change_bars(self, ax, res, thr):
         """Vẽ cột tỷ lệ thay đổi từ File 1 (gốc = 0%) đến File N."""
         names = ["File 1\n(gốc)"] + ["File %d" % (k + 1) for k in range(1, res["n_cycle"])]
-        vals = [0.0] + [res["days"][k]["changed_pct"] for k in range(1, res["n_cycle"])]
+        vals = [0.0] + [res["days"][k]["changed_pct"] if res["days"][k]["valid_n"] else 0.0
+                        for k in range(1, res["n_cycle"])]
         cols = ["#90a4ae"] + [
             "#ef5350" if x >= 30 else "#ffa726" if x >= 10 else "#66bb6a"
             for x in vals[1:]
@@ -1159,43 +1187,35 @@ class SurfaceMonitorApp:
             if self.result is None:
                 return
         res = self.result
-        cores, normals = res["cores"], res["normals"]
-        tree = cKDTree(cores)
-
-        vals = comparison_distances(res)[:, 1:]
+        cores = res["cores"]
+        dists = comparison_distances(res)
+        vals = dists[:, 1:]
         okv = np.isfinite(vals)
         vmax = float(np.percentile(np.abs(vals[okv]), 95)) if okv.any() else 50.0
         vmax = max(10.0, float(np.ceil(vmax / 10.0) * 10.0))
-
-        # Hộp bao bền vững của lượt quét gốc (đã tính trong analyse_surface).
         lo, hi = res["bounds"]
-
+        in_bounds = np.all((cores >= lo) & (cores <= hi), axis=1)
         budget = max(80_000, 450_000 // len(self.file_paths))
         panels = []
         for k, fp in enumerate(self.file_paths):
-            aligned = res["days"][k]["aligned_cloud"]
-            if aligned is not None:
-                S = subsample_points(aligned, budget, seed=11)
-            else:
-                S = subsample_points(self.clouds[fp], budget, seed=11)
-                if fp in self.alg_by_file:
-                    _, matrix = self.alg_by_file[fp]
-                    S = S @ matrix[:3, :3].T + matrix[:3, 3]
-            S = S[np.all((S >= lo) & (S <= hi), axis=1)]
-            _, idx = tree.query(S, k=1, workers=-1)
-            c = np.einsum("ij,ij->i", S - cores[idx], normals[idx]) * 1000.0
-            c = np.clip(c, -vmax, vmax)
+            ids = np.flatnonzero(in_bounds & np.isfinite(dists[:, k]))
+            if len(ids) > budget:
+                ids = np.random.default_rng(11).choice(ids, budget, replace=False)
+            points = cores[ids]
             panels.append({
-                "title": "%s\n%s điểm" % (os.path.basename(fp), f"{len(S):,}"),
-                "x": S[:, 0], "y": S[:, 1], "z": S[:, 2], "c": c,
+                "title": "%s\n%s điểm lõi hợp lệ" % (os.path.basename(fp), f"{len(ids):,}"),
+                "x": points[:, 0], "y": points[:, 1], "z": points[:, 2], "c": dists[ids, k],
             })
+        if not any(len(panel["c"]) for panel in panels):
+            messagebox.showinfo("Không có dữ liệu", "Không có điểm lõi hợp lệ trong phạm vi hiển thị.")
+            return
 
         self._viewer = Fast3DViewer(
             panels,
-            suptitle="SO SÁNH BỀ MẶT %d FILE — màu: độ lệch theo pháp tuyến tại mốc"
+            suptitle="SO SÁNH BỀ MẶT %d FILE — trường khoảng cách trên điểm lõi mốc"
                      % len(panels),
             note=("Đỏ = bề mặt lấn vào trong (theo pháp tuyến) · Xanh = lùi ra ngoài · "
-                  "Trắng = độ lệch gần 0 mm. Kéo chuột trái để xoay · lăn chuột để zoom."),
+                  "Vùng thiếu hoặc bị lọc không vẽ. Mốc bằng 0 theo quy ước. Kéo để xoay · lăn để zoom."),
             cbar_label="Độ lệch (mm)",
             vmin=-vmax, vmax=vmax, cmap="RdBu_r", z_up=True,
             azim=-60.0, elev=22.0,
@@ -1429,7 +1449,15 @@ class SurfaceMonitorApp:
                 ws_alg.column_dimensions[column].width = width
             ws_alg.freeze_panes = "A2"
 
-        wb.save(xlsx_path)
+        try:
+            wb.save(xlsx_path)
+        except PermissionError:
+            messagebox.showerror("Lỗi xuất Excel", "File đang mở trong Excel hoặc không có quyền ghi.\n"
+                                 "Hãy đóng file/kiểm tra thư mục rồi xuất lại:\n" + xlsx_path)
+            return
+        except OSError as exc:
+            messagebox.showerror("Lỗi xuất Excel", "Không ghi được báo cáo:\n" + str(exc))
+            return
         if open_after:
             messagebox.showinfo("Xuất Excel thành công",
                                 "Đã xuất báo cáo bề mặt:\n%s" % xlsx_path)

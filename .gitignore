@@ -12,3 +12,6 @@ dist/
 # Local scan selections; share the inert startup-pair example only.
 cau_hinh_be_mat.txt
 cau_hinh_cap_khoi_dong.json
+
+# Local rendered diagrams and scratch evidence
+artifacts/

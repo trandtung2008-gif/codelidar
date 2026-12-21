@@ -12,7 +12,7 @@ except PermissionError:
 
     mimetypes.init = lambda *args, **kwargs: None
 
-    import openpyxl
+    import openpyxl as openpyxl
 
 
 try:

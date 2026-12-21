@@ -24,3 +24,25 @@ Nếu không có đúng Python này, không tự xem một bản khác là đã 
 6. **Xuất:** dùng thư mục thử riêng; một số chức năng có thể xuất cạnh E57 bản sao. Đính kèm cấu hình và hình/bảng có định danh, không sửa dữ liệu gốc.
 
 Các thao tác và tiêu chí có trong [kịch bản thử](TEST_PLAN.md); không mặc định xem đã kiểm hết hành vi trên GUI.
+
+## Trạng thái máy hiện tại và kiểm tra
+
+Ngày 21/12/2026 đã tạo `.venv` riêng trong `code_git`, cài theo tệp khóa và kiểm import đúng `code_git/src/hamlo`. Có thể mở `Chay_Phan_Mem.bat` hoặc chạy `& .\.venv\Scripts\python.exe -m hamlo --data-dir <thư_mục_bản_sao>`. Đây là cài mới trên cùng máy; chưa xác nhận cài trên máy khác.
+
+```powershell
+& .\.venv\Scripts\python.exe -X utf8 -B -I -m pytest -p no:cacheprovider -q tests
+& .\.venv\Scripts\python.exe -B -m ruff check --no-cache src tests scripts verification/run_review_checks.py verification/probe_geometry_followup.py
+& .\.venv\Scripts\python.exe -m pip check
+```
+
+Màu trong cửa sổ 3D biểu thị trường khoảng cách trên điểm lõi mốc đã áp bộ lọc; vùng thiếu không được vẽ. Dùng chồng lớp để xem hình học các đám mây trước/sau ICP. Khi phân tích lỗi, kết quả lượt trước được xóa và cần phân tích lại trước khi xuất.
+
+Nguồn chuẩn tự khớp hiện ghi đúng phạm vi thực dùng và số điểm; không coi nhãn trạm ĐẠT là xác nhận đủ vòng hoặc đạt thiết kế. [Các giới hạn đã đo](FOLLOWUP_REVIEW.md).
+
+## Sau lượt sửa tiếp theo
+
+CSV/TXT dùng dấu phẩy, có dòng tiêu đề, ba cột đầu là X/Y/Z theo mét và ít nhất 10 điểm hữu hạn. Một hàng, thiếu cột hoặc dữ liệu số sai sẽ có thông báo lỗi.
+
+Thêm/xóa file sẽ xóa kết quả bề mặt và đóng 3D/chồng lớp cũ; bấm phân tích lại trước khi xuất. Đổi tham số hoặc đầu vào thể tích cũng hủy kết quả và khóa nút xuất. Nếu Excel đang mở báo cáo, đóng file rồi xuất lại.
+
+Một trạm vẫn hiển thị bán kính đo được nhưng chưa đủ để tính biến thiên. Có trạm thiếu thì chưa kết luận toàn phạm vi. Nhãn trong dung sai chỉ nói về trạm có số đo; cung hẹp và bộ lọc thành vẫn có giới hạn trong [rà soát mới](FOLLOWUP_REVIEW.md).

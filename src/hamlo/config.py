@@ -1,9 +1,9 @@
 """Shared defaults from the student baseline."""
 
-import numpy as np
 import os
 from pathlib import Path
 
+import numpy as np
 
 DATA_DIR = str(Path(os.environ.get("HAMLO_DATA_DIR", os.getcwd())).resolve())
 
@@ -46,6 +46,8 @@ SEC_OB_TOL = -0.050         # dao thua cho phep (m)
 SEC_OB_LIMIT = -0.100       # dao thua qua muc -> tram khong dat (m)
 
 SEC_UB_RATIO_MAX = 0.03     # > 3% so diem lan long qua nguong -> canh bao
+
+SEC_MAX_STATIONS = 10000    # gioi han cong viec, khong phai nguong chat luong
 
 SEC_STATION_STEP = 0.50     # buoc tram cua bang tiet dien (m)
 

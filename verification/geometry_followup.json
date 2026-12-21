@@ -1,0 +1,202 @@
+{
+  "volume": {
+    "taper_step_0.5": {
+      "step_m": 0.5,
+      "coverage": 1.0,
+      "measured_m3": 13.852533752312787,
+      "polygon_integral_m3": 13.847304407747933,
+      "predicted_trapezoid_m3": 13.852533752312793,
+      "circle_integral_m3": 13.864895577842956,
+      "note": "72-sided geometry and trapezoidal integration have distinct approximation errors"
+    },
+    "taper_step_0.25": {
+      "step_m": 0.25,
+      "coverage": 1.0,
+      "measured_m3": 13.848611743889146,
+      "polygon_integral_m3": 13.847304407747933,
+      "predicted_trapezoid_m3": 13.848611743889148,
+      "circle_integral_m3": 13.864895577842956,
+      "note": "72-sided geometry and trapezoidal integration have distinct approximation errors"
+    },
+    "nondivisible_z": {
+      "levels": [
+        0.0,
+        0.3666666666666667,
+        0.7333333333333334,
+        1.1
+      ],
+      "actual_step": 0.3666666666666667,
+      "measured_m3": 13.805469651229057,
+      "expected_m3": 13.805469651229053
+    },
+    "different_missing_arcs": {
+      "coverage": 0.4722222222222222,
+      "expected_coverage": 0.4722222222222222,
+      "measured_m3": [
+        5.926590506840755,
+        6.534066033791933
+      ],
+      "expected_m3": [
+        5.926590506840755,
+        6.534066033791933
+      ],
+      "reversed_m3": [
+        6.534066033791933,
+        5.926590506840755
+      ],
+      "closed_missing": true
+    },
+    "height_gap": {
+      "coverage": 0.6,
+      "closed_bounds": [
+        0.0,
+        0.30000000000000004
+      ],
+      "interval_coverage": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "levels": [
+        0.0,
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6000000000000001,
+        0.7000000000000001,
+        0.8,
+        0.9,
+        1.0
+      ]
+    },
+    "no_common_height": {
+      "coverage": 0.0,
+      "common_missing": true,
+      "closed_missing": true
+    },
+    "translated": {
+      "measured_m3": 12.55042695566275,
+      "expected_m3": 12.550426955662775
+    }
+  },
+  "section_characterization": {
+    "full_ring": {
+      "points": 720,
+      "occupied_bins_of_72": 72,
+      "largest_gap_deg": 0.5000000000000707,
+      "program_pass": true,
+      "residual_p95_mm": 1.3325817524654595,
+      "status": "REFERENCE_CASE",
+      "note": "Point count and tolerance pass do not establish complete angular support"
+    },
+    "dense_narrow_arc": {
+      "points": 200,
+      "occupied_bins_of_72": 2,
+      "largest_gap_deg": 354.2704220486918,
+      "program_pass": true,
+      "residual_p95_mm": 1.3363796213324899,
+      "status": "KNOWN_LIMITATION",
+      "note": "Point count and tolerance pass do not establish complete angular support"
+    },
+    "half_ring": {
+      "points": 360,
+      "occupied_bins_of_72": 37,
+      "largest_gap_deg": 180.0,
+      "program_pass": true,
+      "residual_p95_mm": 1.334819096527465,
+      "status": "KNOWN_LIMITATION",
+      "note": "Point count and tolerance pass do not establish complete angular support"
+    },
+    "uneven_density": {
+      "points": 1036,
+      "occupied_bins_of_72": 37,
+      "largest_gap_deg": 10.000000000000039,
+      "program_pass": true,
+      "residual_p95_mm": 1.3363436377070936,
+      "status": "KNOWN_LIMITATION",
+      "note": "Point count and tolerance pass do not establish complete angular support"
+    }
+  },
+  "wall_characterization": {
+    "offset_-0.2": {
+      "signed_radius_offset_mm": -200.0,
+      "patch_points": 330,
+      "retained_patch_points": 0,
+      "excluded_patch_points": 330,
+      "obstacles_retained_as_wall": 0,
+      "status": "KNOWN_LIMITATION",
+      "note": "Fixed 150 mm wall selection can exclude true departures as well as obstacles"
+    },
+    "offset_-0.1": {
+      "signed_radius_offset_mm": -100.0,
+      "patch_points": 330,
+      "retained_patch_points": 330,
+      "excluded_patch_points": 0,
+      "obstacles_retained_as_wall": 0,
+      "status": "REFERENCE_CASE",
+      "note": "Fixed 150 mm wall selection can exclude true departures as well as obstacles"
+    },
+    "offset_0.1": {
+      "signed_radius_offset_mm": 100.0,
+      "patch_points": 330,
+      "retained_patch_points": 330,
+      "excluded_patch_points": 0,
+      "obstacles_retained_as_wall": 0,
+      "status": "REFERENCE_CASE",
+      "note": "Fixed 150 mm wall selection can exclude true departures as well as obstacles"
+    },
+    "offset_0.2": {
+      "signed_radius_offset_mm": 200.0,
+      "patch_points": 330,
+      "retained_patch_points": 0,
+      "excluded_patch_points": 330,
+      "obstacles_retained_as_wall": 0,
+      "status": "KNOWN_LIMITATION",
+      "note": "Fixed 150 mm wall selection can exclude true departures as well as obstacles"
+    }
+  },
+  "provenance": {
+    "base_commit": "01b315916cc56be485d8131f2bcb5cd9fcd63763",
+    "worktree_dirty": true,
+    "source_files": {
+      "src/hamlo/__init__.py": "8749cfd631182938dda378f8bff955cc33507461acd7694b7c05f044b9058e13",
+      "src/hamlo/__main__.py": "e85fce7ef102b3b28673b676bb291c9d38b80dbaf40d20132a746cf8e8a6a155",
+      "src/hamlo/analysis/__init__.py": "41f97890f5802a3f2e26ffe7c55fa943311d3bf9f4f781fd4e05353bb05b355f",
+      "src/hamlo/analysis/reference.py": "763356f998299284feb79694f832587bd03175458d4a658b5ab892b45155ea34",
+      "src/hamlo/analysis/sections.py": "27ae7a4a5b9649f083f4254aca344bf4c16bdbbec54c6a473ad299e6f764b0c0",
+      "src/hamlo/analysis/segmentation.py": "7debfabf03749b2a173029390042b50ce58eccea659291f3e53a947090c3ffa2",
+      "src/hamlo/analysis/shaft_volume.py": "53f32f0c73e6b299f0d08104563fa8ce792127fadb1e21563c7ec476ff6df945",
+      "src/hamlo/analysis/surface.py": "f7d11d4b94e35285f8743f9e07bb7ab13180d7cd9270dad936dcdcd26974c93d",
+      "src/hamlo/analysis/tunnel.py": "4d730df0ea337d1c939cad580da7897ebc7d18c2f631de418d9de0d03844ce0c",
+      "src/hamlo/app.py": "b9b782567458038f661ee462912c4a7057a532444b285d33993e0ef0202f2e1c",
+      "src/hamlo/compat.py": "56383b54858577acc2848210cfa6c57310394dbf99eede0756fc453e40947421",
+      "src/hamlo/config.py": "bef116e05890e506c683345c77cd2dd17c201dc6be1dac250a7ca48382b0693b",
+      "src/hamlo/geometry/__init__.py": "0cc3e02fdb68a09c5595f9a0e61d9152bf95a550f77b28ecc83fc7f66074c79e",
+      "src/hamlo/geometry/axes.py": "f048e9282d4550428cff78b9c276dc4d6755740e66e85f3c54dfa8f5e68c598b",
+      "src/hamlo/geometry/cloud.py": "10b685d84454e2c1dd9673f851fea01b8efdfbf16f1b90c6247d5c761d0db770",
+      "src/hamlo/geometry/fitting.py": "55e083aaf67c28751e658c8a1e87002cb52a18439fb5a14b5e802c853944d41d",
+      "src/hamlo/io/__init__.py": "09da1be54ed698baebb33b68cd8900f7e5914241c33e03ca45ec32026d67a218",
+      "src/hamlo/io/dependencies.py": "adfb83cadcc34a6ef91880958c4a4458cd274661419631b8f28d4f150ffedd3a",
+      "src/hamlo/io/discovery.py": "3b89ce2ae037a515a1b1499cda93ff85da6e768f6f6cde1e2a9bbb0d390e611d",
+      "src/hamlo/io/point_cloud.py": "e23243d6e4e430affc4549755587ffe2712796e1220ff63917077a130de180ff",
+      "src/hamlo/io/topcon.py": "c3fcbff99aad4dae19c556fa373b2550f8e98f2fa251f6c8ea4a187ec97d5ad2",
+      "src/hamlo/ui/__init__.py": "843efcfb96d756329d5ece6b76298d3ceae99895cf13d0e06e30ea063985f58a",
+      "src/hamlo/ui/section_dialog.py": "dd2496e5db3b4178c9a95c48545546aa929a6e6ff4fc7b798f5faacbcd8277e4",
+      "src/hamlo/ui/shaft_volume_panel.py": "649a319030c92409946943044e11d6f9003f4f594352bbf27f0be5ff6a7633ea",
+      "src/hamlo/ui/surface_app.py": "e3f12c16f3aee729e8fa096d32bedf1cae323172e45f126374e21d7a580df454",
+      "src/hamlo/ui/surface_plots.py": "c696bfb1b481cabe62b950621a1be269c4e2f717e84125aee74b383e8426edc1",
+      "src/hamlo/ui/tunnel_app.py": "3c2138bc6c2b8785827037cc9319adcac58bc17f65ef987c0df36fca009c92cb",
+      "src/hamlo/ui/viewer.py": "a68cbcc8d9f47f1fca3a9a0e679cbaa4de7c4ad0879c0723a0a4f45b6d9e3430"
+    },
+    "runner_sha256": "a6df727d1ce01c1168ce00ea5f4cba57e0c3f1684223cd6183870936cf3de674"
+  }
+}

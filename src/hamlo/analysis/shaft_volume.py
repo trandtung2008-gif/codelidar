@@ -1,13 +1,13 @@
 """Sector-based shaft cross-section and integration."""
 
 import numpy as np
+
 from hamlo.config import (
     SHAFT_VOLUME_MIN_HALF_POINTS,
     SHAFT_VOLUME_RADIAL_SPREAD,
     SHAFT_VOLUME_SECTORS,
 )
 from hamlo.geometry.fitting import robust_circle_fit
-
 
 
 def shaft_volume_reference(points):

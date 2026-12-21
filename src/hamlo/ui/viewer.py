@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-
 def _project3d(P, azim, elev, z_up=False):
     """Chiếu trực giao điểm 3D -> (X ngang, Y dọc, độ sâu) trên màn hình.
 
@@ -159,10 +158,11 @@ class Fast3DViewer:
 
         # Chiếu cả loạt trước để lấy khung bao chung -> mọi ô cùng tỉ lệ
         proj = [_project3d(p["P"], self.azim, self.elev, self.z_up) for p in self.panels]
-        xmin = min(np.min(v[0]) for v in proj)
-        xmax = max(np.max(v[0]) for v in proj)
-        ymin = min(np.min(v[1]) for v in proj)
-        ymax = max(np.max(v[1]) for v in proj)
+        visible = [v for v in proj if v[0].size]
+        xmin = min((np.min(v[0]) for v in visible), default=-1.0)
+        xmax = max((np.max(v[0]) for v in visible), default=1.0)
+        ymin = min((np.min(v[1]) for v in visible), default=-1.0)
+        ymax = max((np.max(v[1]) for v in visible), default=1.0)
         if not np.isfinite([xmin, xmax, ymin, ymax]).all() or xmax <= xmin or ymax <= ymin:
             xmin, xmax, ymin, ymax = -1.0, 1.0, -1.0, 1.0
 

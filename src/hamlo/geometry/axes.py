@@ -1,6 +1,7 @@
 """Geometry quality check and shaft or tunnel local axes."""
 
 import numpy as np
+
 from hamlo.config import (
     SEC_SHAFT_DENSITY_FRAC,
     SEC_SHAFT_DZ_RATIO,
@@ -9,7 +10,6 @@ from hamlo.config import (
     SEC_SHAFT_STABLE_RATIO,
 )
 from hamlo.geometry.fitting import _safe_range, robust_circle_fit
-
 
 
 def evaluate_tunnel_data(pts, max_pts=200_000, n_slices=10):

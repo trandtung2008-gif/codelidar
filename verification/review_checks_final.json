@@ -1,0 +1,152 @@
+{
+  "observed_at": "2026-12-21T21:59:25.905992+07:00",
+  "base_commit": "01b315916cc56be485d8131f2bcb5cd9fcd63763",
+  "worktree_dirty": true,
+  "upstream_commit": "800896cae5aa3bf899396167a0ff21a5599f688b",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "D:\\Admin\\Documents\\thesis\\2026_1\\26.1 mo 3d point cloud\\student\\code_git\\.venv\\Scripts\\python.exe",
+  "source_files": {
+    "pyproject.toml": "7f42c58aceb61fd4066a20c615f8b0dfd8d4dce4775a692c5d7a4dbdc3ecd197",
+    "requirements-windows.lock": "f8c58ab0d32e7d82a5ac28482e1d58eea215ff15d9522d4d188b9697b58dee6b",
+    "scripts/update_code_index.py": "9ecbed4018234aceda32ad0fb39ffaf71b3280c7f143c5eec163bad0bdfee2b1",
+    "src/hamlo/__init__.py": "8749cfd631182938dda378f8bff955cc33507461acd7694b7c05f044b9058e13",
+    "src/hamlo/__main__.py": "e85fce7ef102b3b28673b676bb291c9d38b80dbaf40d20132a746cf8e8a6a155",
+    "src/hamlo/analysis/__init__.py": "41f97890f5802a3f2e26ffe7c55fa943311d3bf9f4f781fd4e05353bb05b355f",
+    "src/hamlo/analysis/reference.py": "763356f998299284feb79694f832587bd03175458d4a658b5ab892b45155ea34",
+    "src/hamlo/analysis/sections.py": "d38e4c19725eeebfd8dea3f36ded3900a6863ddfb99dcb3115ccdf3954dbe794",
+    "src/hamlo/analysis/segmentation.py": "7debfabf03749b2a173029390042b50ce58eccea659291f3e53a947090c3ffa2",
+    "src/hamlo/analysis/shaft_volume.py": "53f32f0c73e6b299f0d08104563fa8ce792127fadb1e21563c7ec476ff6df945",
+    "src/hamlo/analysis/surface.py": "f7d11d4b94e35285f8743f9e07bb7ab13180d7cd9270dad936dcdcd26974c93d",
+    "src/hamlo/analysis/tunnel.py": "4d730df0ea337d1c939cad580da7897ebc7d18c2f631de418d9de0d03844ce0c",
+    "src/hamlo/app.py": "b9b782567458038f661ee462912c4a7057a532444b285d33993e0ef0202f2e1c",
+    "src/hamlo/compat.py": "56383b54858577acc2848210cfa6c57310394dbf99eede0756fc453e40947421",
+    "src/hamlo/config.py": "3f340f8b7e4ddbf3fc41e01e33dd3fe345e91bd3a77938218596c2adcb1f1696",
+    "src/hamlo/geometry/__init__.py": "0cc3e02fdb68a09c5595f9a0e61d9152bf95a550f77b28ecc83fc7f66074c79e",
+    "src/hamlo/geometry/axes.py": "f048e9282d4550428cff78b9c276dc4d6755740e66e85f3c54dfa8f5e68c598b",
+    "src/hamlo/geometry/cloud.py": "10b685d84454e2c1dd9673f851fea01b8efdfbf16f1b90c6247d5c761d0db770",
+    "src/hamlo/geometry/fitting.py": "55e083aaf67c28751e658c8a1e87002cb52a18439fb5a14b5e802c853944d41d",
+    "src/hamlo/io/__init__.py": "09da1be54ed698baebb33b68cd8900f7e5914241c33e03ca45ec32026d67a218",
+    "src/hamlo/io/dependencies.py": "adfb83cadcc34a6ef91880958c4a4458cd274661419631b8f28d4f150ffedd3a",
+    "src/hamlo/io/discovery.py": "3b89ce2ae037a515a1b1499cda93ff85da6e768f6f6cde1e2a9bbb0d390e611d",
+    "src/hamlo/io/point_cloud.py": "0def2cac211d3cb56e058fd46e03dafa1d172db75512168d355f0f002dbb5021",
+    "src/hamlo/io/topcon.py": "c3fcbff99aad4dae19c556fa373b2550f8e98f2fa251f6c8ea4a187ec97d5ad2",
+    "src/hamlo/ui/__init__.py": "843efcfb96d756329d5ece6b76298d3ceae99895cf13d0e06e30ea063985f58a",
+    "src/hamlo/ui/section_dialog.py": "4ae32cb99a6ffb5071d67c96e2f042bf161f0581806458dbff1a77c030a7b347",
+    "src/hamlo/ui/shaft_volume_panel.py": "649a319030c92409946943044e11d6f9003f4f594352bbf27f0be5ff6a7633ea",
+    "src/hamlo/ui/surface_app.py": "f9ba393bb8b379d676314f8346d25884017a627a513d0a6d76528f949eddfa62",
+    "src/hamlo/ui/surface_plots.py": "c696bfb1b481cabe62b950621a1be269c4e2f717e84125aee74b383e8426edc1",
+    "src/hamlo/ui/tunnel_app.py": "3c2138bc6c2b8785827037cc9319adcac58bc17f65ef987c0df36fca009c92cb",
+    "src/hamlo/ui/viewer.py": "a68cbcc8d9f47f1fca3a9a0e679cbaa4de7c4ad0879c0723a0a4f45b6d9e3430",
+    "tests/conftest.py": "ac711af2a1b230fa0555b6023b09644db36697de5254d73f9ce550a5c11e8b1c",
+    "tests/test_review_regressions.py": "7c7ee46e905557cb6a8701117b34a90a9550acb8a2a1ffce214cb5cd40beef0d",
+    "tests/test_upstream_parity.py": "5fb84698066672cc721c389ec10b1a83392a780aff7727b7a5a3741069335fa1",
+    "verification/export_section_table.py": "247738aa8b06762c8e9260ae9b2d47681205a7aefc89d6f82566d9aeb6e23e50",
+    "verification/probe_quality.py": "dab790d3e2f98859bcb429df77693d538e457d07243788ac911ef036f51065fe",
+    "verification/run_real_e57.py": "c3dda299b23dbe24f25504288111ba76466c7cbb1f63bd7c3dfd720d10ff942b",
+    "verification/run_review_checks.py": "e83909ae141bbfa9d667fcb6f00ac188716713c60e7d9928dff65093dfcf397f"
+  },
+  "upstream_payload_sha256": "5ecfa3b56ee0f0a21cecf4bd644aebb92e2dac9281812bb8c52bdb3fa5d371aa",
+  "preserved_payload_sha256": "79b4f7e35f34e8c37a31d64286c9d5b0cfcb3cfe65d74211974861ff63916022",
+  "checks": {
+    "pytest": {
+      "command": [
+        "D:\\Admin\\Documents\\thesis\\2026_1\\26.1 mo 3d point cloud\\student\\code_git\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-I",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "tests"
+      ],
+      "returncode": 0,
+      "stdout": "...............................                                          [100%]\n31 passed in 16.15s\n",
+      "stderr": ""
+    },
+    "ruff": {
+      "command": [
+        "D:\\Admin\\Documents\\thesis\\2026_1\\26.1 mo 3d point cloud\\student\\code_git\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-I",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts",
+        "verification/run_review_checks.py"
+      ],
+      "returncode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    "pip_check": {
+      "command": [
+        "D:\\Admin\\Documents\\thesis\\2026_1\\26.1 mo 3d point cloud\\student\\code_git\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-I",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    "cli_help": {
+      "command": [
+        "D:\\Admin\\Documents\\thesis\\2026_1\\26.1 mo 3d point cloud\\student\\code_git\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-I",
+        "-m",
+        "hamlo",
+        "--help"
+      ],
+      "returncode": 0,
+      "stdout": "usage: __main__.py [-h] [--data-dir DATA_DIR]\n\nLiDAR: surface, section and shaft analysis\n\noptions:\n  -h, --help           show this help message and exit\n  --data-dir DATA_DIR  Folder with point clouds and optional startup-pair\n                       configuration\n",
+      "stderr": ""
+    },
+    "quality_probes": {
+      "command": [
+        "D:\\Admin\\Documents\\thesis\\2026_1\\26.1 mo 3d point cloud\\student\\code_git\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-I",
+        "verification/probe_quality.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"scope\": \"Synthetic characterization, not acceptance. source plotted/exported on local temporary files.\",\n  \"input_no_overlap\": {\n    \"raw_n_valid\": 0,\n    \"raw_is_all_nan\": true,\n    \"gui_status\": \"CHƯA CÓ ĐIỂM LÕI SO SÁNH HỢP LỆ\",\n    \"gui_reports_no_valid_points\": true,\n    \"icp_matching_pair_fraction\": 0.0,\n    \"xlsx_column_values_row_3\": {\n      \"5\": 0,\n      \"6\": null,\n      \"7\": null,\n      \"8\": null,\n      \"9\": null,\n      \"13\": null,\n      \"14\": null\n    },\n    \"xlsx_missing_intended_blanks_cols_6_7_8_9_13\": true\n  },\n  \"input_filtered_24_of_30\": {\n    \"filtered_valid_n\": 6,\n    \"summary_median_mm\": 0.0,\n    \"pair_median_mm\": 0.0,\n    \"figures_and_pair_same_measure_without_disclosure\": true\n  },\n  \"dense_narrow_slice\": {\n    \"points\": 200,\n    \"angular_span_deg\": 5.729577951308233,\n    \"program_pass\": true,\n    \"note\": \"count does not establish angular support\"\n  }\n}\n",
+      "stderr": ""
+    },
+    "installed_package": {
+      "command": [
+        "D:\\Admin\\Documents\\thesis\\2026_1\\26.1 mo 3d point cloud\\student\\code_git\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "-I",
+        "-c",
+        "import sys, hamlo; print(sys.executable); print(hamlo.__file__)"
+      ],
+      "returncode": 0,
+      "stdout": "D:\\Admin\\Documents\\thesis\\2026_1\\26.1 mo 3d point cloud\\student\\code_git\\.venv\\Scripts\\python.exe\nD:\\Admin\\Documents\\thesis\\2026_1\\26.1 mo 3d point cloud\\student\\code_git\\src\\hamlo\\__init__.py\n",
+      "stderr": ""
+    }
+  },
+  "limitation": "Synthetic/functional checks and parity are not field accuracy or temporal deformation validation.",
+  "payload_byte_identical_to_git_blob": false,
+  "payload_unchanged_during_checks": true,
+  "payload_matches_upstream_normalized_newlines": true,
+  "payload_newline_note": "Git blob uses LF; Windows checkout uses CRLF. Both raw hashes are retained."
+}

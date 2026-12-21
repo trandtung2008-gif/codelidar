@@ -1,6 +1,7 @@
 """Structural surface and shaft segmentation."""
 
 import numpy as np
+
 from hamlo.config import (
     SEC_CORE_MARGIN,
     SEC_END_BAND,
@@ -9,7 +10,6 @@ from hamlo.config import (
 )
 from hamlo.geometry.axes import find_tunnel_axis_and_boundaries
 from hamlo.geometry.fitting import _mad_sigma, _safe_range, robust_circle_fit, robust_plane_fit
-
 
 
 def _core_mask(Q, ind1, ind2, margin=SEC_CORE_MARGIN):
@@ -318,7 +318,7 @@ def segment_surfaces(pts, axis_info=None):
     u_min, u_max = axis_info["u_bounds"]
     s_min, s_max = axis_info["s_bounds"]
     v_min, v_max = axis_info["v_bounds"]
-    W, L, H = axis_info["width_W"], axis_info["length_L"], axis_info["height_H"]
+    W, _L, H = axis_info["width_W"], axis_info["length_L"], axis_info["height_H"]
     mode_type = axis_info.get("mode_type", "tunnel")
     total = len(P)
 

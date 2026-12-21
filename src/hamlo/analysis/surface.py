@@ -1,10 +1,12 @@
 """Core-point surface comparison, thresholds and zones."""
 
-from scipy.ndimage import label
-from scipy.spatial import cKDTree
-import numpy as np
 import os
 import time
+
+import numpy as np
+from scipy.ndimage import label
+from scipy.spatial import cKDTree
+
 from hamlo.config import (
     SURF_CORE_SPACING,
     SURF_DEPTH,
@@ -18,7 +20,6 @@ from hamlo.config import (
     SURF_ZONE_VOXEL,
 )
 from hamlo.geometry.cloud import icp_align, subsample_points, voxel_downsample
-
 
 
 def estimate_normals(ref, cores, k=SURF_K_NORMAL, toward=None):
@@ -157,11 +158,11 @@ def summarise_surface(dists, cores, threshold_mm, filter_obstacles=False, refere
             "valid_pct": float(ok.mean() * 100.0),
             "valid_n": int(ok.sum()),
             "changed_n": int((a > threshold_mm).sum()),
-            "median_abs_mm": float(np.median(a)) if a.size else 0.0,
-            "p90_abs_mm": float(np.percentile(a, 90)) if a.size else 0.0,
-            "max_abs_mm": float(a.max()) if a.size else 0.0,
-            "changed_pct": float((a > threshold_mm).mean() * 100.0) if a.size else 0.0,
-            "match_pct": float((a <= threshold_mm).mean() * 100.0) if a.size else 0.0,
+            "median_abs_mm": float(np.median(a)) if a.size else float("nan"),
+            "p90_abs_mm": float(np.percentile(a, 90)) if a.size else float("nan"),
+            "max_abs_mm": float(a.max()) if a.size else float("nan"),
+            "changed_pct": float((a > threshold_mm).mean() * 100.0) if a.size else float("nan"),
+            "match_pct": float((a <= threshold_mm).mean() * 100.0) if a.size else float("nan"),
         })
 
     over = np.abs(dists) > threshold_mm
@@ -312,7 +313,6 @@ def analyse_surface(clouds, threshold_mm=SURF_THRESHOLD_MM, use_icp=True, filter
 
     t0 = time.perf_counter()
     ref_ds = voxel_downsample(ref, SURF_VOXEL_REF)
-    tree_ref = cKDTree(ref_ds)
     ref_fine = voxel_downsample(ref, SURF_VOXEL_TGT)
     tree_fine = cKDTree(ref_fine)
 
@@ -345,9 +345,10 @@ def analyse_surface(clouds, threshold_mm=SURF_THRESHOLD_MM, use_icp=True, filter
                 d1, _ = tree_fine.query(subsample_points(aligned, 40_000, seed=3),
                                         k=1, workers=-1)
                 med1 = float(np.median(d1)) * 1000.0
-                applied = med1 < 0.90 * med0
+                applied = frac > 0 and med1 < 0.90 * med0
                 info["icp"] = {
                     "enabled": True,
+                    "status": "applied" if applied else ("insufficient_pairs" if frac <= 0 else "rejected"),
                     "applied": applied, "median_before": med0, "median_after": med1,
                     "rot_deg": float(np.degrees(np.arccos(
                         np.clip((np.trace(R) - 1.0) / 2.0, -1.0, 1.0)))),
@@ -359,7 +360,7 @@ def analyse_surface(clouds, threshold_mm=SURF_THRESHOLD_MM, use_icp=True, filter
                     info["icp_transform"] = (R, t)
                     info["median_to_ref_mm"] = med1
             else:
-                info["icp"] = {"enabled": False, "applied": False, "median_before": med0,
+                info["icp"] = {"enabled": False, "status": "disabled", "applied": False, "median_before": med0,
                                "median_after": med0}
             d, s, cnt = surface_distances(tgt, cores, normals)
             dists[:, k] = d * 1000.0
@@ -391,6 +392,8 @@ def analyse_surface(clouds, threshold_mm=SURF_THRESHOLD_MM, use_icp=True, filter
 def surface_icp_note(info):
     if not info["enabled"]:
         return "ICP tắt"
+    if info.get("status") == "insufficient_pairs" or info.get("pair_frac") == 0:
+        return "ICP không đủ cặp ghép; giữ tọa độ đầu vào"
     distances = "%.2f → %.2f mm" % (info["median_before"], info["median_after"])
     if info["applied"]:
         return "ICP đã áp dụng (%s, xoay %.2f°)" % (distances, info["rot_deg"])

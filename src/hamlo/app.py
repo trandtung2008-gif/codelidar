@@ -15,7 +15,9 @@ def main(argv=None):
     os.environ["HAMLO_DATA_DIR"] = str(args.data_dir.resolve())
 
     import tkinter as tk
+
     import matplotlib.pyplot as plt
+
     from hamlo.ui.surface_app import SurfaceMonitorApp
 
     root = tk.Tk()

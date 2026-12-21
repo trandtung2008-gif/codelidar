@@ -1,11 +1,13 @@
 """LAS, E57 and text point-cloud loading."""
 
+import os
+import warnings
+
 import laspy
 import numpy as np
-import os
+
 from hamlo.config import MAX_LOAD_POINTS
 from hamlo.io.dependencies import HAS_PYE57, pye57
-
 
 
 def read_e57_points(fpath, max_points=MAX_LOAD_POINTS):
@@ -79,8 +81,17 @@ def read_point_cloud(fpath, max_points=MAX_LOAD_POINTS):
     elif ext == ".e57":
         pts = read_e57_points(fpath, max_points=max_points)
     elif ext in (".csv", ".txt"):
-        data = np.loadtxt(fpath, delimiter=",", skiprows=1)
-        pts = np.asarray(data)[:, :3]
+        try:
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore", message="loadtxt: input contained no data")
+                data = np.loadtxt(fpath, delimiter=",", skiprows=1, ndmin=2)
+        except ValueError as exc:
+            raise RuntimeError("CSV/TXT cần dòng tiêu đề và các cột số X, Y, Z, phân cách bằng dấu phẩy.") from exc
+        if data.size == 0:
+            raise RuntimeError("File không có đủ điểm hợp lệ (cần ít nhất 10 điểm X, Y, Z).")
+        if data.shape[1] < 3:
+            raise RuntimeError("File không có đủ dữ liệu 3D (cần các cột X, Y, Z).")
+        pts = data[:, :3]
     else:
         raise RuntimeError("Định dạng không hỗ trợ: %s" % ext)
 

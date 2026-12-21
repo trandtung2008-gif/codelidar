@@ -3,8 +3,8 @@
 import glob
 import os
 import re
-from hamlo.config import INPUT_EXTS, SURF_CONFIG
 
+from hamlo.config import INPUT_EXTS, SURF_CONFIG
 
 
 def _natural_key(text):
@@ -22,7 +22,8 @@ def discover_files_in(folder):
     for ext in INPUT_EXTS:
         for path in glob.glob(os.path.join(folder, "*" + ext)):
             name = os.path.basename(path)
-            if name.startswith(("BaoCao_", "KetQua_")):
+            if name.lower() == "cau_hinh_be_mat.txt" or name.lower().startswith(
+                    ("baocao_", "ketqua_", "requirements")):
                 continue
             stem = os.path.splitext(name)[0].lower()
             picked.setdefault(stem, path)
