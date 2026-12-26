@@ -1,15 +1,52 @@
 @startuml
-node "Máy Windows x64" {
-  artifact "Python + Tk; gói hamlo" as App
-  artifact "NumPy / SciPy / Matplotlib\nlaspy / openpyxl / pye57" as Lib
-  folder "Bản sao E57/LAS/CSV, ALG tùy chọn" as In
-  folder "Thư mục làm việc: PNG/XLSX, minh chứng" as Out
-  App --> Lib
-  App --> In : chỉ đọc khi thử
-  App --> Out : xuất
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam titleFontSize 23
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #36566F
+skinparam NoteBackgroundColor #FFF6DD
+skinparam NoteBorderColor #B18B46
+skinparam dpi 170
+skinparam activity {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+  FontColor #142D40
+  DiamondBackgroundColor #FFF2D7
+  DiamondBorderColor #A77B37
 }
-node "Kho nguồn bên ngoài ứng dụng" {
-  folder "CLR, E57 gốc, chỉ mục provenance" as Archive
+skinparam package {
+  BackgroundColor #F6FAFC
+  BorderColor #6A8FA7
 }
-Archive ..> In : chép mẫu đã xác minh
+skinparam component {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+}
+
+
+title Triển khai cục bộ | 3DCloud
+top to bottom direction
+node "Kho nguồn (ngoài ứng dụng)" as arc {
+  folder "CLR / E57 gốc\nHồ sơ khảo sát và provenance" as source
+}
+node "Máy tính Windows x64" as pc {
+  folder "Đầu vào làm việc\nE57 / LAS / CSV / TXT\nALG hoặc ZIP tùy chọn" as input
+  node "Python / Tk" {
+    artifact "Chay_Phan_Mem.bat\npython -m hamlo --data-dir <folder>" as launcher
+    artifact "hamlo\nUI + phân tích + hình học" as app
+    artifact "NumPy / SciPy / Matplotlib\nlaspy / pye57 / openpyxl" as libs
+    launcher -down-> app
+    app -right-> libs : sử dụng
+  }
+  folder "Đầu ra cục bộ\nXLSX / PNG" as output
+  input -down-> app : đọc dữ liệu
+  app -down-> output : xuất
+}
+source -down..> input : bản sao đã kiểm tra
+legend bottom
+  Chạy trên máy người dùng, không có máy chủ trong ứng dụng.
+  Kho nguồn và SHA thuộc quy trình vận hành, không phải dịch vụ của hamlo.
+endlegend
 @enduml

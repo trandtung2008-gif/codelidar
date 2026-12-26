@@ -1,0 +1,63 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam titleFontSize 23
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #36566F
+skinparam NoteBackgroundColor #FFF6DD
+skinparam NoteBorderColor #B18B46
+skinparam dpi 170
+skinparam activity {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+  FontColor #142D40
+  DiamondBackgroundColor #FFF2D7
+  DiamondBorderColor #A77B37
+}
+skinparam package {
+  BackgroundColor #F6FAFC
+  BorderColor #6A8FA7
+}
+skinparam component {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+}
+
+title Vòng đời kết quả và xuất báo cáo
+actor "Người phân tích" as U
+participant "SurfaceMonitorApp" as UI
+participant "Kho mảng XYZ\nclouds / alg_by_file" as Data
+participant "analyse_surface()" as Ana
+participant "Hình và bảng\nresult / comp / viewer" as R
+U -> UI : nạp tệp / đổi mốc / ALG
+alt Đầu vào thực sự thay đổi
+  UI -> Data : cập nhật đầu vào đã đọc được
+  UI -> R : _clear_surface_result()\nđóng cửa sổ cũ, xóa bảng
+else Không nạp thêm được tệp nào
+  UI --> U : báo lỗi, giữ đầu vào và kết quả cũ
+end
+U -> UI : Phân tích lại
+UI -> R : hủy phiên kết quả trước
+UI -> Data : _cloud_before_icp()
+Data --> UI : XYZ sau ALG nếu gán
+UI -> Ana : analyse_surface(..., reference_alg)
+alt Thành công
+  Ana --> UI : dists/sigmas, zones, days
+  UI -> R : result + cycle_comparison()
+  R --> U : bảng, đồ thị và hình
+  U -> UI : đổi ngưỡng/lọc
+  UI -> R : cập nhật kết quả / đóng viewer cũ
+  U -> UI : xuất Excel
+  UI -> R : lấy kết quả hiện tại
+  R --> U : XLSX
+else Thất bại
+  Ana --> UI : exception
+  UI --> U : báo lỗi, không dùng lại kết quả cũ
+end
+note over UI,R
+  Không ghi đè tọa độ nguồn khi ICP;
+  kết quả không còn hợp lệ sau thay đổi đầu vào.
+end note
+@enduml

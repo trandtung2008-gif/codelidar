@@ -1,17 +1,66 @@
 @startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam titleFontSize 23
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #36566F
+skinparam NoteBackgroundColor #FFF6DD
+skinparam NoteBorderColor #B18B46
+skinparam dpi 170
+skinparam activity {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+  FontColor #142D40
+  DiamondBackgroundColor #FFF2D7
+  DiamondBorderColor #A77B37
+}
+skinparam package {
+  BackgroundColor #F6FAFC
+  BorderColor #6A8FA7
+}
+skinparam component {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+}
+
+title Phân tích tiết diện công trình
 start
-:Nạp một E57 và trích trục;
-:Phân vùng thành, chọn chuẩn và vị trí trạm;
-if (Có chuẩn thiết kế độc lập?) then (có)
-  :Ghi nguồn và phiên bản chuẩn;
-else (không)
-  :Ghi chuẩn khớp từ dữ liệu;
+:Chọn một đám mây điểm đã nạp;
+:find_tunnel_axis_and_boundaries()\nước lượng trục, giới hạn, loại công trình;
+if (Trục hợp lệ?) then (Có)
+  :segment_surfaces()\nphân vùng thành / mặt;
+else (Không)
+  :Báo lỗi dữ liệu, không tính;
+  stop
 endif
-:Chọn lát với bề dày đã ghi;
-if (Đủ quan sát thành?) then (có)
-  :Đo độ lệch và xuất hình/bảng theo trạm;
-else (không)
-  :Đánh dấu thiếu, không ghi thành 0;
+if (Người dùng nhập tham số chuẩn?) then (Có)
+  :design_from_params()\nchuẩn nhập tay;
+else (Không)
+  :estimate_design()\nchuẩn fit từ dữ liệu;
 endif
+:Chọn loại tiết diện; ghi nguồn chuẩn\nvà vùng thực dùng để fit;
+:Chia trạm dọc trục, kiểm bước dương\nvà giới hạn tối đa 10.000 trạm;
+repeat
+  :Lấy lát |s - s_trạm| <= nửa bề dày;\nlọc nhãn theo loại công trình;
+  if (Đủ điểm hợp lệ và >= 50 sai lệch hữu hạn?) then (Có)
+    :Tính P0,5 / P99,5, tinh không,\nđộ lệch bán kính / P95;
+    if (Giếng đứng?) then (Có)
+      :Đánh giá sai lệch bán kính và độ phân tán;
+    else (Không)
+      :Đánh giá lấn, đào thừa theo ngưỡng;
+    endif
+  else (Không)
+    :Ghi ok=false, pass=false,\nthống kê thiếu = NaN;
+  endif
+repeat while (Còn trạm?) is (Có)
+:station_summary() + summarise_surface_deviation();
+:Hiển thị mặt cắt, xu thế, bảng;\nxuất PNG/XLSX nếu được yêu cầu;
 stop
+legend bottom
+  Chuẩn tự động là mặt bao khớp từ dữ liệu,
+  không phải bản vẽ thiết kế độc lập.
+  Kết quả pass tại trạm không chứng minh đủ vùng quan sát.
+endlegend
 @enduml

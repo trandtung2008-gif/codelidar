@@ -1,22 +1,66 @@
 @startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam titleFontSize 23
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #36566F
+skinparam NoteBackgroundColor #FFF6DD
+skinparam NoteBorderColor #B18B46
+skinparam dpi 170
+skinparam activity {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+  FontColor #142D40
+  DiamondBackgroundColor #FFF2D7
+  DiamondBorderColor #A77B37
+}
+skinparam package {
+  BackgroundColor #F6FAFC
+  BorderColor #6A8FA7
+}
+skinparam component {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+}
+
+title Ước tính thể tích lòng giếng
 start
-:Chọn tệp, khoảng Z, bước cắt, tâm và dải thành;
-if (Tham số hợp lệ?) then (có)
-  :Ở mỗi lát, xét 72 cung và điểm trên/dưới;
-  :Giữ NaN tại cung thiếu hỗ trợ;
-  :Xác định ô góc-cao độ chung giữa mọi tệp;
-  if (Có ô chung?) then (có)
-    :Tích phân trên miền quan sát chung;
-    if (Có đoạn liên tục đủ vòng?) then (có)
-      :Ghi thêm thể tích trên đoạn đủ vòng;
-    else (không)
-      :Không báo thể tích đoạn kín;
-    endif
-  else (không)
-    :Báo không đủ quan sát chung;
+:Chọn phạm vi một hoặc nhiều tệp;
+if (Nhiều tệp?) then (Có)
+  if (Đã gán ALG tương ứng\nhoặc xác nhận cùng XYZ (m)?) then (Có)
+  else (Không)
+    :Yêu cầu xác nhận hệ tọa độ;
+    stop
   endif
-else (không)
-  :Báo tham số không hợp lệ;
+else (Không)
 endif
+:Nhập Z đầu/cuối, bước cắt, tâm XY,\nbán kính gợi ý và dải lọc;
+if (Hữu hạn, Z cuối > đầu,\n0 < dải < bán kính, tối đa 1.000 khoảng?) then (Có)
+  :Tạo cao độ mặt cắt và bước thực;
+else (Không)
+  :Báo tham số không hợp lệ;
+  stop
+endif
+:Tại từng lát, lấy 72 cung;\nước lượng bán kính có hỗ trợ;
+:NaN tại cung thiếu; tính diện tích\nô giữa hai bán kính kề nhau;
+:Xác định ô góc–cao độ chung\ntrong tất cả tệp;
+if (Có ô chung?) then (Có)
+  :Tích phân hình thang trên miền chung;\nbáo độ phủ và so sánh thể tích;
+else (Không)
+  :Không có thể tích chung (None);
+endif
+if (Có đoạn liên tục đủ vòng?) then (Có)
+  :Tìm đoạn liên tục dài nhất;\ntích phân thể tích đoạn đủ vòng;
+else (Không)
+  :Không báo thể tích đoạn kín;
+endif
+:Hiển thị mặt cắt, bảng từng khoảng,\nđộ phủ và xuất XLSX;
 stop
+legend bottom
+  Dùng tọa độ trước ICP (sau ALG nếu gán).
+  Không bắc cầu qua phần thiếu cung/lát.
+  Thể tích vùng quan sát chung không phải tổng thể tích giếng thật.
+endlegend
 @enduml

@@ -1,0 +1,72 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam titleFontSize 23
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #36566F
+skinparam NoteBackgroundColor #FFF6DD
+skinparam NoteBorderColor #B18B46
+skinparam dpi 170
+skinparam activity {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+  FontColor #142D40
+  DiamondBackgroundColor #FFF2D7
+  DiamondBorderColor #A77B37
+}
+skinparam package {
+  BackgroundColor #F6FAFC
+  BorderColor #6A8FA7
+}
+skinparam component {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+}
+
+
+title Nạp đám mây điểm và quy chiếu Topcon
+start
+:Chọn tệp hoặc thư mục làm việc;
+repeat
+  :read_point_cloud()\nnhận dạng phần mở rộng;
+  switch (Định dạng?)
+  case (E57)
+    :pye57 đọc từng scan, áp pose của scan;\nXYZ hoặc chuyển tọa độ cầu sang XYZ;
+    :Ghép scan, lấy mẫu seed 42\nkhi quá max_points (mặc định 3 triệu);
+  case (LAS)
+    :laspy đọc XYZ đã scale;\nkhông cắt mẫu theo max_points;
+  case (CSV / TXT)
+    :Đọc dữ liệu dấu phẩy, bỏ tiêu đề;\nchọn 3 cột XYZ đầu;
+  case (Khác)
+    :Đánh dấu định dạng không hỗ trợ;
+  endswitch
+  :Lọc XYZ không hữu hạn nếu đọc được;
+  if (Đọc thành công và còn ít nhất 10 điểm?) then (Có)
+    :Lưu vào clouds, giữ tệp gốc;
+  else (Không)
+    :Báo lỗi đọc tệp;
+  endif
+repeat while (Còn tệp?) is (Có)
+if (Có tệp mới được nạp?) then (Có)
+  :Hủy kết quả cũ, cập nhật danh sách;
+endif
+if (Gán ALG cho E57?) then (Có)
+  :validate_topcon_e57()\nchỉ một scan, pose không quay/dịch;
+  :read_topcon_alg()\nALG hoặc ZIP có đúng 1 gls2000.alg;
+  if (Ma trận 4x4 hữu hạn, hàng cuối đúng\nvà phép quay trực chuẩn?) then (Có)
+    :Lưu alg_by_file; hủy kết quả cũ;
+  else (Không)
+    :Báo lỗi, không gán ma trận;
+  endif
+else (Không)
+  :Giữ cách quy chiếu của tệp;
+endif
+stop
+legend bottom
+  ALG được áp khi lấy cloud trước ICP, không ghi đè dữ liệu gốc.
+  Không tự nhận đơn vị/CRS độc lập cho CSV/TXT.
+  Phạm vi max_points hiện chỉ được thực thi cho E57.
+endlegend
+@enduml

@@ -1,21 +1,76 @@
 @startuml
-left to right direction
-actor "Người phân tích" as U
-component "Giao diện Tk" as UI
-component "Nạp E57/LAS/CSV\nĐọc ALG và kiểm pose" as IO
-component "So sánh bề mặt\nVoxel / ICP / pháp tuyến" as Surf
-component "Phân tích tiết diện\ntrục / chuẩn / trạm" as Sec
-component "Ước tính thể tích\nphần quan sát chung" as Vol
-component "Thống kê và xuất" as Rep
-database "Bản sao dữ liệu cục bộ" as Data
-U --> UI
-UI --> IO
-UI --> Surf
-UI --> Sec
-UI --> Vol
-UI --> Rep
-IO --> Data : đọc
-Rep ..> Surf : kết quả
-Rep ..> Sec
-Rep ..> Vol
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam titleFontSize 23
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #36566F
+skinparam NoteBackgroundColor #FFF6DD
+skinparam NoteBorderColor #B18B46
+skinparam dpi 170
+skinparam activity {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+  FontColor #142D40
+  DiamondBackgroundColor #FFF2D7
+  DiamondBorderColor #A77B37
+}
+skinparam package {
+  BackgroundColor #F6FAFC
+  BorderColor #6A8FA7
+}
+skinparam component {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+}
+
+title Kiến trúc thành phần | 3DCloud
+top to bottom direction
+actor "Người phân tích" as user
+package "Ứng dụng (src/hamlo)" {
+  component "Điểm vào\napp.main()" as app
+  package "Giao diện (ui/)" {
+    component "SurfaceMonitorApp\nquản lý tệp, mốc, kết quả" as gui
+    component "DecompositionDialog\ntiết diện / phân vùng" as sections
+    component "ShaftVolumePanel\nthể tích lòng giếng" as volume
+    component "Fast3DViewer /\nSurfaceOverlayDialog" as viewer
+  }
+  package "Xử lý (analysis/)" {
+    component "surface.py\nso sánh bề mặt" as surf
+    component "reference.py / sections.py\nsegmentation.py" as sec
+    component "shaft_volume.py\nmiền quan sát chung" as vol
+  }
+  package "Hạ tầng cục bộ" {
+    component "io/\npoint_cloud, topcon, discovery" as io
+    component "geometry/\ncloud, axes, fitting" as geo
+    component "config.py\ntham số / ngưỡng" as cfg
+  }
+}
+folder "Dữ liệu đầu vào\nE57 / LAS / CSV / TXT; ALG / ZIP" as input
+folder "Kết quả cục bộ\nXLSX / PNG + hình hiển thị" as output
+user --> app
+app --> gui
+gui --> sections
+gui --> volume
+gui --> viewer
+gui --> surf
+gui --> io
+sections --> sec
+volume --> vol
+surf --> geo
+sec --> geo
+vol --> geo
+surf ..> cfg
+sec ..> cfg
+vol ..> cfg
+io --> input : đọc
+gui --> output : xuất
+sections --> output
+volume --> output
+note bottom of gui
+  Một Tk root. MultiDayTunnelApp
+  chỉ còn ở luồng tương thích;
+  không phải entrypoint hiện tại.
+end note
 @enduml

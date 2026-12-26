@@ -1,21 +1,55 @@
 @startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam titleFontSize 23
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #36566F
+skinparam NoteBackgroundColor #FFF6DD
+skinparam NoteBorderColor #B18B46
+skinparam dpi 170
+skinparam activity {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+  FontColor #142D40
+  DiamondBackgroundColor #FFF2D7
+  DiamondBorderColor #A77B37
+}
+skinparam package {
+  BackgroundColor #F6FAFC
+  BorderColor #6A8FA7
+}
+skinparam component {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+}
+
+title Quy trình kiểm chứng phiên bản chương trình
 start
-:Khóa commit, phiên bản thân mã và hash nguồn;
-if (Có dữ liệu, oracle và runtime?) then (có)
-  :Chạy payload gốc và bản tách cùng thiết lập;
-  if (Kết quả hai bản tương đương?) then (có)
-    :Ghi PASS cho đối chiếu cấu trúc;
-  else (không)
-    :Ghi khác biệt và cô lập nguyên nhân;
+:Khóa commit, môi trường và SHA nguồn;
+:Chọn kiểm thử đơn vị, đối chứng giải tích,\ndữ liệu mẫu và yêu cầu FR/NFR;
+if (Có dữ liệu, oracle và runtime?) then (Có)
+  :Chạy tests/ và verification/\ntrên bản sao, cùng tham số;
+  if (Có so sánh với bản gốc?) then (Có)
+    :So kết quả/tên trường/đơn vị;
+    :Ghi tương đương hoặc sai khác;
+  else (Không)
+    :Đánh dấu chưa đối chiếu bản gốc;
   endif
-  :Đối sánh đầu ra thực với FR/NFR và oracle;
-  if (Đạt tiêu chí?) then (có)
-    :Lưu minh chứng, ghi phạm vi PASS;
-  else (không)
-    :Ghi FAIL/PARTIAL và phần chưa kiểm;
+  :Đối sánh với oracle, bảng lỗi,\nmặt nạ thiếu và minh chứng GUI;
+  if (Đạt tiêu chí đã định?) then (Có)
+    :Ghi PASS đúng phạm vi;
+  else (Không)
+    :Ghi FAIL/PARTIAL kèm nguyên nhân;
   endif
-else (không)
-  :Ghi BLOCKED/NOT RUN và phần thiếu;
+else (Không)
+  :Ghi BLOCKED/NOT RUN và dữ liệu thiếu;
 endif
+:Kiểm SHA nguồn sau thử;\nlưu log, bảng, phiên bản và hạn chế;
 stop
+legend bottom
+  Không suy diễn PASS của dữ liệu tổng hợp thành nghiệm thu tại mỏ.
+  Hồ sơ thực địa, hệ tọa độ, độ phủ và ground truth vẫn cần kiểm riêng.
+endlegend
 @enduml

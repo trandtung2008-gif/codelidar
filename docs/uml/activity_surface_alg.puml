@@ -1,33 +1,73 @@
 @startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam titleFontSize 23
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #36566F
+skinparam NoteBackgroundColor #FFF6DD
+skinparam NoteBorderColor #B18B46
+skinparam dpi 170
+skinparam activity {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+  FontColor #142D40
+  DiamondBackgroundColor #FFF2D7
+  DiamondBorderColor #A77B37
+}
+skinparam package {
+  BackgroundColor #F6FAFC
+  BorderColor #6A8FA7
+}
+skinparam component {
+  BackgroundColor #EAF3FB
+  BorderColor #396484
+}
+
+title So sánh bề mặt giữa nhiều lần quét
 start
-:Chọn bản sao điểm và đặt tệp mốc;
-if (Ít nhất hai tệp?) then (có)
-else (không)
-  :Báo thiếu dữ liệu để so bề mặt;
+:Chọn tệp, đặt tệp mốc ở đầu danh sách;
+:Khi đổi đầu vào, hủy kết quả cũ;
+if (Có ít nhất 2 tệp?) then (Có)
+  :Lấy mảng XYZ từ clouds;
+else (Không)
+  :Báo thiếu tệp, không phân tích;
   stop
 endif
-if (Có yêu cầu gán ALG?) then (có)
-  :Đọc ALG, kiểm ma trận và pose E57;
-  if (Đủ điều kiện?) then (có)
-    :Dùng tọa độ đã quy chiếu ALG trước ICP;
-  else (không)
-    :Báo lỗi hoặc chọn giữ tọa độ tệp;
-    stop
+if (Có ALG gán cho từng E57?) then (Có)
+  :Dùng ALG đã kiểm: E57 một scan,\npose đồng nhất; ma trận 4x4 hợp lệ;
+  :Biến đổi tọa độ trước ICP;
+else (Không)
+  :Giữ tọa độ trong tệp;
+endif
+:Voxel mốc 5 cm / 2 cm;\nđiểm lõi 10 cm, tối đa 60.000;
+:Ước lượng pháp tuyến từ mốc;
+repeat
+  :Chọn một tệp mục tiêu;\nvoxel 2 cm; đo median tới mốc;
+  if (Bật ICP?) then (Có)
+    :Tính R, t và tỷ lệ cặp;
+    if (Có cặp & median mới < 90% cũ?) then (Có)
+      :Lưu đám mây sau ICP, dùng để đo;
+    else (Không)
+      :Từ chối ICP, giữ tọa độ trước ICP;
+    endif
+  else (Không)
+    :Không đăng ký ICP;
   endif
-else (không)
-  :Giữ tọa độ tệp;
-endif
-:Chuẩn bị điểm lõi và pháp tuyến từ mốc;
-if (Bật ICP và giảm sai số đủ theo mã?) then (có)
-  :Dùng bản sau ICP;
-else (không)
-  :Giữ bản trước ICP;
-endif
-:Tính độ lệch và mặt nạ hợp lệ;
-if (Có vùng quan sát chung?) then (có)
-  :Ghi số hợp lệ, độ phủ và thống kê;
-else (không)
-  :Không kết luận vùng ổn định;
+  :Đo khoảng cách có dấu dọc pháp tuyến\nvà độ phân tán tại lõi mốc;
+  :Đổi m sang mm, thiếu hỗ trợ = NaN;
+repeat while (Còn tệp mục tiêu?) is (Có)
+:Áp mặt nạ lọc, thống kê độ phủ,\nngưỡng biến đổi và cụm vùng;
+if (Có lõi chung hợp lệ?) then (Có)
+  :Bảng tệp–mốc, hiệu trường khoảng cách\ngiữa các cặp; hiển thị và xuất;
+else (Không)
+  :Ghi thiếu dữ liệu, không coi là ổn định;
 endif
 stop
+legend bottom
+  Mốc có dists = 0 theo quy ước.
+  ICP là đăng ký hình học; không tự chứng minh độ đúng thực địa.
+  Cặp tệp là hiệu hai trường trên cùng lõi, không phải so độc lập.
+endlegend
 @enduml
